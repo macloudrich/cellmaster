@@ -705,8 +705,8 @@ function mergeSt(a,b){
  return m}
 const Cloud={on:false,user:null,api:null,t:null,state:'',
  async init(){
-  try{if(window.__CLOUD)this.api=window.__CLOUD;else if(FB_CONFIG)this.api=await fbApi();else return}catch(e){console.warn('cloud init',e);return}
-  this.on=true;$('#acct').hidden=false;$('#navBoard').hidden=false;this.paint();
+  try{if(window.__CLOUD)this.api=window.__CLOUD;else if(FB_CONFIG)this.api=await fbApi();else return}catch(e){console.warn('cloud init',e);if(/^#(board|account)$/.test(location.hash))location.hash='#home';return}
+  this.on=true;$('#acct').hidden=false;$('#navBoard').hidden=false;this.paint();if(/^#(board|account)$/.test(location.hash))route();
   this.api.onUser(u=>this.onUser(u))},
  async onUser(u){
   this.user=u;
@@ -1011,8 +1011,9 @@ addEventListener('keydown',e=>{
  if(P&&(P.state==='correct'||P.state==='reveal')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();advance()}
 },true);
 
+const cloudWait=()=>{if(Cloud.on)return false;if(FB_CONFIG||window.__CLOUD){app.innerHTML='<section class="band"><div class="wrap"><p class="muted">불러오는 중…</p></div></section>';return true}location.hash='#home';return true};
 function renderAccount(){
- if(!Cloud.on){location.hash='#home';return}
+ if(cloudWait())return;
  const u=Cloud.user;
  if(!u){app.innerHTML=`<section class="band"><div class="wrap"><h1>로그인</h1><p class="lead">로그인하면 진도·점수가 계정에 저장되어 휴대폰과 PC에서 이어집니다. 이번 주 순위표에도 참여할 수 있어요.</p>
   <label class="agree"><input type="checkbox" id="agr"><span>만 14세 이상이며, <a href="privacy.html" target="_blank">개인정보 처리방침</a>을 읽고 동의합니다. (처음 가입할 때 필요해요)</span></label>
@@ -1047,7 +1048,7 @@ function renderAccount(){
    catch(e){Cloud.user=u;d.textContent=authErr(e);d.className='msg err'}}}
 }
 async function renderBoard(){
- if(!Cloud.on){location.hash='#home';return}
+ if(cloudWait())return;
  const w=weekId(),mine=Cloud.user&&Cloud.user.uid;
  app.innerHTML=`<section class="band"><div class="wrap"><h1>이번 주 순위</h1><p class="lead">${fmtDay(w)}(월)부터 이번 주에 얻은 점수 순위예요. 매주 월요일에 새로 시작합니다.</p><div id="bd"><p class="muted">불러오는 중…</p></div>
   ${mine?'':'<p style="margin-top:18px"><a class="btn" href="#account">로그인하고 순위에 참여하기</a></p>'}
