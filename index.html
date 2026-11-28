@@ -244,7 +244,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div><h3>함수별 약점 분석</h3><p>DSUM, VLOOKUP, $ 고정처럼 어디서 점수를 잃는지 함수 단위로 보여 줍니다.</p></div>
  </div>
  <div class="price"><div><span class="muted">30일 이용권 · 출시 예정가 9,900원</span><b>6,900원</b><small>사전 신청자 얼리버드가 · 30% 할인</small></div><div><span class="muted">60일 이용권 · 출시 예정가 14,900원</span><b>9,900원</b><small>사전 신청자 얼리버드가 · 약 34% 할인</small></div></div>
- <p class="muted" style="font-size:14px;margin-top:10px">얼리버드가는 사전 신청자에 한해, 정식 출시 후 7일 이내 결제 시 적용됩니다. 출시 예정가가 바뀌더라도 사전 신청자에게는 출시가 대비 30% 이상 할인을 적용합니다.</p>
+ <p class="muted" style="font-size:14px;margin-top:10px"><b>정식 버전은 2027년 2월 출시를 목표로 준비하고 있어요.</b> 출시일이 확정되면 사전 신청자에게 가장 먼저 알려 드립니다.<br>얼리버드가는 사전 신청자에 한해, 정식 출시 후 7일 이내 결제 시 적용됩니다. 출시 예정가가 바뀌더라도 사전 신청자에게는 출시가 대비 30% 이상 할인을 적용합니다.</p>
  <div class="ctas"><a class="btn big" data-signup="pricing" href="#">사전 신청하고 얼리버드가 받기</a><a class="btn ghost big" href="#exam" id="ctaTop">먼저 모의시험 풀어 보기</a></div>
 </div></section>
 <section class="band faq" id="faq"><div class="wrap">
@@ -258,7 +258,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></section>
 <section class="band final"><div class="wrap">
  <h2>정식 버전, 가장 먼저 받아 보세요</h2>
- <p>사전 신청자는 출시 후 7일 안에 결제하면 30일 이용권을 출시가 9,900원 대신 6,900원에 이용할 수 있어요. 이메일 하나면 1분이면 끝납니다.</p>
+ <p>정식 버전은 <b>2027년 2월 출시를 목표</b>로 준비하고 있어요. 출시일이 확정되면 사전 신청자에게 가장 먼저 알려 드립니다.<br>사전 신청자는 출시 후 7일 안에 결제하면 30일 이용권을 출시가 9,900원 대신 6,900원에 이용할 수 있어요. 이메일 하나면 1분이면 끝납니다.</p>
  <div class="ctas"><a class="btn big" data-signup="final" href="#">출시 알림 받기</a><a class="btn ghost big" href="#exam">무료 모의시험 풀기</a></div>
 </div></section>
 </main>
@@ -917,7 +917,7 @@ function submit(){
   ${rs.map(r=>{const q=X.qs[r.i];return`<div class="qr"><div class="tag ${r.ok?'ok':'no'}">문제${r.i+1} ${r.ok?'8점':'0점'}<small>${q.fn}${r.rev?' · 해설 확인':''}</small></div><div>
    ${r.ok?'':`<p>${esc(r.why)}</p>`}<p>내 수식: <code>${esc(r.mine||'(없음)')}</code></p>${r.ok?`<details class="exd"><summary>해설 보기</summary>${explainHTML(q)}</details>`:explainHTML(q)}</div></div>`}).join('')}
   <div class="cta"><div><h3>이런 문제를 끝없이, 틀린 유형만 골라서</h3><p>정식 버전은 계산작업 유형별 무한 문제, 오답 노트, 실전 모의, 함수별 약점 분석을 제공합니다.</p>
-   <ul><li>사전 신청자 얼리버드가: 30일 6,900원 / 60일 9,900원 (출시 예정가 9,900원 / 14,900원)</li><li>정식 출시 후 7일 이내 결제 시 적용</li></ul></div>
+   <ul><li>사전 신청자 얼리버드가: 30일 6,900원 / 60일 9,900원 (출시 예정가 9,900원 / 14,900원)</li><li>정식 출시 후 7일 이내 결제 시 적용</li><li>2027년 2월 출시 목표 · 확정 시 사전 신청자에게 먼저 안내</li></ul></div>
    <div class="acts"><a class="btn big" id="signup" href="${FORM_URL||'#'}" ${FORM_URL?'target="_blank" rel="noopener"':''}>정식 버전 사전 신청</a><small>이메일 하나면 됩니다 · 1분</small>
    <p class="note" id="note">사전 신청 폼이 아직 연결되지 않았습니다. 운영자가 폼 주소를 넣으면 이 버튼이 신청 폼으로 연결됩니다.</p>
    <button class="btn ghost share" id="share">점수 공유하기</button><span id="shareMsg" style="font-size:14px;opacity:.9"></span>
