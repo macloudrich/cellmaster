@@ -172,6 +172,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .final .btn.ghost{background:transparent;color:#fff;border-color:#fff}
 .share{background:transparent;color:#fff;border-color:#fff}
 .sticky{display:none}
+[hidden]{display:none!important}
+.paper .exp li::before{content:none}
+.helpbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.helpnote{font-size:13px;color:var(--muted)}
+.explain{margin-top:12px;background:var(--panel);border-radius:8px;padding:14px 18px}
+.exp{font-size:15px;line-height:1.7}.exp p{margin:6px 0}.exp ol{margin:4px 0 8px;padding-left:22px}.exp li{margin:4px 0}
+.exp p>b:first-child{display:inline-block;min-width:7.2em;color:var(--slate)}
+.exp .trap>b{color:var(--red)}
+.exd summary{cursor:pointer;color:var(--slate);font-weight:600;font-size:15px;margin-top:6px}
+.tabs i.r{background:var(--red);border-color:var(--red)}
+.price small{display:block;font-size:13px;color:var(--red);font-weight:600;margin-top:2px}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.pain .plist{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.brand .en,.links{display:none}}
 @media(max-width:700px){.sticky{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.sticky .btn{flex:1;min-height:46px;padding:0 10px;font-size:15px}body.in-exam .sticky{display:none}footer{padding-bottom:90px}}
@@ -231,9 +243,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div><h3>실전 모의 계산작업</h3><p>함수 5문제를 시험 시간 배분에 맞춰 연속으로 풀고, 회차별 점수 변화를 기록합니다.</p></div>
   <div><h3>함수별 약점 분석</h3><p>DSUM, VLOOKUP, $ 고정처럼 어디서 점수를 잃는지 함수 단위로 보여 줍니다.</p></div>
  </div>
- <div class="price"><div><span class="muted">30일 이용권(예정)</span><b>9,900원</b></div><div><span class="muted">60일 이용권(예정)</span><b>14,900원</b></div></div>
- <p class="muted" style="font-size:14px;margin-top:10px">가격은 출시 전 조정될 수 있습니다. 사전 신청자에게는 출시 소식과 얼리버드 혜택을 가장 먼저 보내 드려요.</p>
- <div class="ctas"><a class="btn big" data-signup="pricing" href="#">출시 알림 받고 얼리버드 혜택 받기</a><a class="btn ghost big" href="#exam" id="ctaTop">먼저 모의시험 풀어 보기</a></div>
+ <div class="price"><div><span class="muted">30일 이용권 · 출시 예정가 9,900원</span><b>6,900원</b><small>사전 신청자 얼리버드가 · 30% 할인</small></div><div><span class="muted">60일 이용권 · 출시 예정가 14,900원</span><b>9,900원</b><small>사전 신청자 얼리버드가 · 약 34% 할인</small></div></div>
+ <p class="muted" style="font-size:14px;margin-top:10px">얼리버드가는 사전 신청자에 한해, 정식 출시 후 7일 이내 결제 시 적용됩니다. 출시 예정가가 바뀌더라도 사전 신청자에게는 출시가 대비 30% 이상 할인을 적용합니다.</p>
+ <div class="ctas"><a class="btn big" data-signup="pricing" href="#">사전 신청하고 얼리버드가 받기</a><a class="btn ghost big" href="#exam" id="ctaTop">먼저 모의시험 풀어 보기</a></div>
 </div></section>
 <section class="band faq" id="faq"><div class="wrap">
  <h2>자주 묻는 질문</h2>
@@ -246,7 +258,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></section>
 <section class="band final"><div class="wrap">
  <h2>정식 버전, 가장 먼저 받아 보세요</h2>
- <p>사전 신청자에게 출시 소식과 얼리버드 혜택을 가장 먼저 보내 드려요. 이메일 하나면 1분이면 끝납니다.</p>
+ <p>사전 신청자는 출시 후 7일 안에 결제하면 30일 이용권을 출시가 9,900원 대신 6,900원에 이용할 수 있어요. 이메일 하나면 1분이면 끝납니다.</p>
  <div class="ctas"><a class="btn big" data-signup="final" href="#">출시 알림 받기</a><a class="btn ghost big" href="#exam">무료 모의시험 풀기</a></div>
 </div></section>
 </main>
@@ -575,6 +587,45 @@ const QS=[
  perturb(c,R){each(c,'A3:A9',v=>v[0]+ri(R,1,3)+v.slice(2))}}
 ];
 
+/* ---------- 해설 ---------- */
+const EXPL=[
+{goal:'부서가 ‘영업부’인 사원만 골라 실적 평균을 내고, 소수점 없이 정수로 반올림합니다.',
+ why:'문제가 조건 범위 [F2:F3]을 쓰라고 지정했으므로, 표에서 조건에 맞는 행만 골라 계산하는 <b>데이터베이스 함수 DAVERAGE</b>를 씁니다. 형식은 <code>DAVERAGE(데이터베이스 범위, 필드, 조건 범위)</code>예요.',
+ steps:['데이터베이스 범위는 <b>머리글 행(2행)부터</b> 마지막 데이터까지 잡습니다 → <code>A2:D10</code>. 조건 범위의 머리글 ‘부서’를 이 머리글에서 찾기 때문에 머리글이 꼭 포함돼야 해요.',
+  '필드는 평균을 낼 열입니다. ‘실적’은 범위의 4번째 열이므로 <code>4</code>를 씁니다. (<code>D2</code>나 <code>"실적"</code>도 됩니다)',
+  '조건 범위는 머리글과 값이 함께 있는 <code>F2:F3</code>입니다. → <code>DAVERAGE(A2:D10,4,F2:F3)</code>',
+  '결과가 소수로 나오므로 <code>ROUND(…,0)</code>으로 감싸 정수로 반올림합니다.'],
+ trap:'데이터베이스 범위를 A3부터 잡으면 머리글이 빠져 조건을 찾지 못해 엉뚱한 값이 나옵니다. ROUND의 두 번째 인수 0은 ‘소수 0자리’, 즉 정수라는 뜻이에요.'},
+{goal:'필기와 실기가 <b>둘 다</b> 60점 이상인 사람에게만 ‘합격’을 쓰고, 나머지는 빈칸으로 둡니다.',
+ why:'‘둘 다 만족’은 조건 여러 개를 동시에 검사하는 <b>AND</b>, 결과를 둘 중 하나로 표시하는 건 <b>IF</b>입니다. AND의 결과(TRUE/FALSE)를 IF의 조건 자리에 넣어요.',
+ steps:['조건부터 만듭니다: <code>AND(C3>=60,D3>=60)</code> → 둘 다 60 이상이면 TRUE',
+  'IF로 감쌉니다: <code>IF(조건,"합격","")</code>',
+  '공백은 큰따옴표 두 개 <code>""</code>입니다. 사이에 스페이스를 넣지 마세요.',
+  'E3에 입력한 뒤 E9까지 채웁니다. C3, D3는 상대 참조라 행마다 C4, D4…로 자동으로 바뀌어요.'],
+ trap:'‘이상’은 <code>>=</code>, ‘초과’는 <code>></code>입니다. 정확히 60점인 사람이 섞여 있어서 >를 쓰면 틀려요.'},
+{goal:'주문의 상품코드로 [단가표]에서 단가를 찾고, 수량을 곱해 금액을 구합니다.',
+ why:'다른 표에서 값을 찾아오는 건 <b>VLOOKUP</b>입니다. 단가표의 첫 열(상품코드)에서 코드를 찾아 2번째 열(단가)을 돌려받아요. 형식은 <code>VLOOKUP(찾을 값, 표 범위, 열 번호, FALSE)</code>예요.',
+ steps:['찾을 값은 이 행의 상품코드 <code>B3</code>입니다.',
+  '표 범위는 단가표 <code>F3:G6</code>인데, 아래로 채워도 움직이면 안 되므로 <b>$로 고정</b>합니다 → <code>$F$3:$G$6</code> (입력 중 F4 키)',
+  '단가는 표의 2번째 열이고, 코드가 정확히 일치해야 하므로 마지막 인수는 <code>FALSE</code>(또는 0)입니다.',
+  '수량을 곱합니다: <code>=C3*VLOOKUP(B3,$F$3:$G$6,2,FALSE)</code>, 그다음 D9까지 채우기'],
+ trap:'$를 빼고 F3:G6으로 채우면 아래 행에서 F4:G7, F5:G8…로 범위가 밀려 #N/A나 틀린 값이 나옵니다.'},
+{goal:'지점별로 판매량을 모두 더하고, 숫자 뒤에 ‘개’를 붙여 표시합니다.',
+ why:'조건(지점)에 맞는 값만 더하는 건 <b>SUMIF</b>입니다. 형식은 <code>SUMIF(조건 범위, 조건, 합계 범위)</code>, 글자를 이어 붙이는 건 <b>&</b> 연산자예요.',
+ steps:['조건 범위는 지점 열 <code>$B$3:$B$10</code>입니다. 채워도 그대로여야 하니 고정해요.',
+  '조건은 지점명이 적힌 셀 <code>E3</code>입니다. 상대 참조라 채우면 E4, E5로 바뀌어요.',
+  '합계 범위는 판매량 열 <code>$C$3:$C$10</code>, 역시 고정합니다.',
+  '뒤에 <code>&"개"</code>를 붙입니다 → <code>=SUMIF($B$3:$B$10,E3,$C$3:$C$10)&"개"</code>'],
+ trap:'조건에 "강남"을 직접 쓰면 채울 때 바뀌지 않아 세 칸이 모두 강남 합계가 됩니다. 범위 고정을 빼면 아래로 갈수록 범위가 밀려요.'},
+{goal:'사원코드의 두 번째 글자(1, 2, 3)에 따라 ‘본사’, ‘지사’, ‘연구소’를 표시합니다.',
+ why:'번호에 따라 값을 고르는 건 <b>CHOOSE</b>입니다. 그 번호가 코드 안에 들어 있으니 <b>MID</b>로 꺼내 CHOOSE의 번호 자리에 넣어요.',
+ steps:['<code>MID(A3,2,1)</code>: A3의 2번째 글자부터 1글자를 꺼냅니다. 예: "S2-4417" → "2"',
+  '<code>CHOOSE(번호,"본사","지사","연구소")</code>: 번호가 1이면 본사, 2면 지사, 3이면 연구소',
+  '합치면 <code>=CHOOSE(MID(A3,2,1),"본사","지사","연구소")</code>, C3에 입력 후 C9까지 채우기'],
+ trap:'MID의 인수 순서는 (텍스트, 시작 위치, 글자 수)입니다. IF를 겹쳐 써도 결과는 같지만, 지정 함수(CHOOSE, MID)를 쓰지 않으면 0점이에요.'}
+];
+function explainHTML(q){const e=q.ex;return `<div class="exp"><p><b>무엇을 구하나요</b> ${e.goal}</p><p><b>왜 이 함수인가요</b> ${e.why}</p><p><b>이렇게 풀어요</b></p><ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="trap"><b>자주 하는 실수</b> ${e.trap}</p><p><b>정답 수식</b> <code>${esc(q.ans)}</code> <span class="muted">첫 칸 기준, 나머지는 채우기</span></p></div>`}
+
 /* ---------- 스프레드시트 ---------- */
 function comboOf(e){
  if(['Control','Shift','Alt','Meta','CapsLock','Dead'].includes(e.key))return null;
@@ -797,7 +848,7 @@ function intro(){
 function start(){
  const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0,R=mk(seed);
  X={seed,i:0,left:LIMIT,qs:QS.map(q=>{const g=q.gen(R),cells=T(g.d),fmt={};(q.fmt||'').split(' ').filter(Boolean).forEach(rg=>rangeRefs(rg).forEach(r=>fmt[r]='comma'));
-  const heads=new Set();(g.hd||[]).forEach(rg=>rangeRefs(rg).forEach(r=>heads.add(r)));heads.add('A1');return{...q,cells,fmt,heads}}),grids:[]};
+  const heads=new Set();(g.hd||[]).forEach(rg=>rangeRefs(rg).forEach(r=>heads.add(r)));heads.add('A1');return{...q,cells,fmt,heads,ex:EXPL[QS.indexOf(q)]}}),grids:[],hint:[],rev:[]};
  ex.innerHTML=`<p class="mob">실기 시험은 PC에서 치르므로 PC로 연습하는 것을 권합니다.</p>
   <div class="exbar"><span class="timer" id="tm" aria-live="off">15:00</span><span id="prog" class="muted"></span><span class="sp"></span>
   <button class="btn ghost" id="pv">← 이전</button><button class="btn ghost" id="nx">다음 →</button><button class="btn" id="sb">채점하기</button></div>
@@ -814,15 +865,26 @@ function start(){
  $('#exam').scrollIntoView({block:'start'})
 }
 function tick(){X.left--;const m=Math.max(0,X.left),t=$('#tm');t.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');t.classList.toggle('low',m<=180);if(m<=0)submit()}
-function tabs(){if(!X||!$('#tabs'))return;$('#tabs').innerHTML=X.qs.map((q,i)=>{const f=rangeRefs(q.target).some(r=>X.grids[i].cells[r]!==undefined);return`<button role="tab" aria-selected="${i===X.i}" class="${i===X.i?'on':''}" data-q="${i}"><i class="${f?'f':''}"></i>문제${i+1}</button>`}).join('');
+function tabs(){if(!X||!$('#tabs'))return;$('#tabs').innerHTML=X.qs.map((q,i)=>{const f=rangeRefs(q.target).some(r=>X.grids[i].cells[r]!==undefined);return`<button role="tab" aria-selected="${i===X.i}" class="${i===X.i?'on':''}" data-q="${i}"><i class="${X.rev[i]?'r':f?'f':''}"></i>문제${i+1}</button>`}).join('');
  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.q))}
 function show(i){
  if(i<0||i>=X.qs.length)return;const g0=X.grids[X.i];if(g0.edit)g0.commit();
  X.i=i;const q=X.qs[i];
  [...$('#sheets').children].forEach((h,k)=>h.hidden=k!==i);
- $('#paper').innerHTML=`<span class="qn">${i+1}.</span>${q.text} <span class="pts">(8점)</span><ul>${q.bul.map(b=>`<li>${b}</li>`).join('')}</ul>`;
+ $('#paper').innerHTML=`<span class="qn">${i+1}.</span>${q.text} <span class="pts">(8점)</span><ul>${q.bul.map(b=>`<li>${b}</li>`).join('')}</ul>
+  <div class="helpbar"><button class="btn ghost sm" id="hintBtn">힌트 보기</button><button class="btn ghost sm" id="revBtn">정답·해설 보기</button><span class="helpnote" id="helpNote">힌트는 점수에 영향이 없어요. 정답·해설을 보면 이 문제는 0점 처리됩니다.</span></div><div class="explain" id="expl" hidden></div>`;
+ renderHelp(i);
  $('#prog').textContent=`문제 ${i+1} / ${X.qs.length}`;$('#pv').disabled=i===0;$('#nx').disabled=i===X.qs.length-1;
  const g=X.grids[i];const t=parseRef(rangeRefs(q.target)[0]);g.sel=t;g.ext=t;g.paint();g.reveal(t);g.paint();g.focus();tabs()
+}
+function renderHelp(i){
+ const q=X.qs[i],ex=$('#expl'),hb=$('#hintBtn'),rb=$('#revBtn');
+ if(X.rev[i]){ex.hidden=false;ex.innerHTML=explainHTML(q)+'<button class="btn sm" id="fillAns">정답 채워 보기</button>';hb.hidden=true;rb.hidden=true;$('#helpNote').textContent='해설을 확인한 문제예요. 이 문제는 0점 처리됩니다.';
+  $('#fillAns').onclick=()=>{const g=X.grids[i],refs=rangeRefs(q.target),tp=parseRef(refs[0]);g.setMany(refs.map(r=>{const p=parseRef(r);return[r,shiftF(q.ans,p.r-tp.r,p.c-tp.c)]}));g.focus()};return}
+ if(X.hint[i]){ex.hidden=false;ex.innerHTML=`<div class="exp"><p><b>힌트</b> ${q.ex.why}</p><p><b>첫 단계</b> ${q.ex.steps[0]}</p></div>`;hb.hidden=true}
+ hb.onclick=()=>{X.hint[i]=true;track('hint_view',{q:i+1});renderHelp(i)};
+ let armed=0;rb.onclick=()=>{if(Date.now()-armed>3000){armed=Date.now();rb.textContent='한 번 더 누르면 열려요 (0점 처리)';setTimeout(()=>{if(rb.isConnected)rb.textContent='정답·해설 보기'},3000);return}
+  X.rev[i]=true;track('answer_reveal',{q:i+1});renderHelp(i);tabs()};
 }
 function grade(i){
  const q=X.qs[i],g=X.grids[i],refs=rangeRefs(q.target),tp=parseRef(refs[0]);
@@ -830,6 +892,7 @@ function grade(i){
  const withAns=c=>{c={...c};refs.forEach(r=>{const p=parseRef(r);c[r]=shiftF(q.ans,p.r-tp.r,p.c-tp.c)});return c};
  const withUser=data=>{const c={...g.cells};for(const r in q.cells)c[r]=data[r];return c};
  const res={i,ok:false,mine:typeof top==='string'?top:(top===undefined?'':String(top)),why:''};
+ if(X.rev[i]){res.rev=true;res.why='정답·해설을 확인한 문제라 점수에서 제외했어요.';return res}
  const miss=refs.find(r=>g.cells[r]===undefined);
  if(miss){res.why=`[${q.target}] 범위에 비어 있는 셀이 있습니다 (${miss}).`;return res}
  const val=refs.find(r=>typeof g.cells[r]!=='string'||g.cells[r][0]!=='=');
@@ -851,10 +914,10 @@ function submit(){
  track('exam_submit',{score:sc});
  const verdict=sc>=40?'계산작업 만점입니다. 남은 60점 파트에 시간을 더 쓸 수 있어요.':sc>=24?'함수 파트는 합격선 근처입니다. 틀린 유형만 반복하면 금방 올라갑니다.':'계산작업 40점은 합격의 핵심 파트입니다. 유형별 연습이 가장 효과적인 구간이에요.';
  ex.innerHTML=`<div class="res"><div class="score"><span class="big">${sc}</span><span class="of">/ 40점</span><span class="muted">풀이 시간 ${Math.floor(used/60)}분 ${used%60}초</span><span class="verdict">${verdict}${weak.length?` 보완할 유형: <b>${weak.map(esc).join(', ')}</b>`:''}</span></div>
-  ${rs.map(r=>{const q=X.qs[r.i];return`<div class="qr"><div class="tag ${r.ok?'ok':'no'}">문제${r.i+1} ${r.ok?'8점':'0점'}<small>${q.fn}</small></div><div>
-   ${r.ok?'':`<p>${esc(r.why)}</p>`}<p>내 수식: <code>${esc(r.mine||'(없음)')}</code></p><p>정답 예시: <code>${esc(q.ans)}</code></p><p class="why">${q.why}</p></div></div>`}).join('')}
+  ${rs.map(r=>{const q=X.qs[r.i];return`<div class="qr"><div class="tag ${r.ok?'ok':'no'}">문제${r.i+1} ${r.ok?'8점':'0점'}<small>${q.fn}${r.rev?' · 해설 확인':''}</small></div><div>
+   ${r.ok?'':`<p>${esc(r.why)}</p>`}<p>내 수식: <code>${esc(r.mine||'(없음)')}</code></p>${r.ok?`<details class="exd"><summary>해설 보기</summary>${explainHTML(q)}</details>`:explainHTML(q)}</div></div>`}).join('')}
   <div class="cta"><div><h3>이런 문제를 끝없이, 틀린 유형만 골라서</h3><p>정식 버전은 계산작업 유형별 무한 문제, 오답 노트, 실전 모의, 함수별 약점 분석을 제공합니다.</p>
-   <ul><li>출시 예정 가격: 30일 9,900원 / 60일 14,900원</li><li>사전 신청자에게 출시 안내와 얼리버드 혜택</li></ul></div>
+   <ul><li>사전 신청자 얼리버드가: 30일 6,900원 / 60일 9,900원 (출시 예정가 9,900원 / 14,900원)</li><li>정식 출시 후 7일 이내 결제 시 적용</li></ul></div>
    <div class="acts"><a class="btn big" id="signup" href="${FORM_URL||'#'}" ${FORM_URL?'target="_blank" rel="noopener"':''}>정식 버전 사전 신청</a><small>이메일 하나면 됩니다 · 1분</small>
    <p class="note" id="note">사전 신청 폼이 아직 연결되지 않았습니다. 운영자가 폼 주소를 넣으면 이 버튼이 신청 폼으로 연결됩니다.</p>
    <button class="btn ghost share" id="share">점수 공유하기</button><span id="shareMsg" style="font-size:14px;opacity:.9"></span>
