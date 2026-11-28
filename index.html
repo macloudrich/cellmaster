@@ -78,7 +78,7 @@ kbd{font:600 13px Inter,sans-serif;border:1px solid var(--line);border-bottom-wi
 .sheet{background:var(--cell)}
 .fxbar{display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--head)}
 .namebox{width:68px;flex:none;text-align:center;font:600 14px Inter,sans-serif;border-right:1px solid var(--line);padding:9px 0}
-.fxl{padding:0 10px;font:italic 600 14px Georgia,serif;color:var(--muted)}
+.fxl{padding:0 10px;font:italic 600 14px Inter,sans-serif;color:var(--muted)}
 .fx{flex:1;border:0;background:transparent;color:var(--ink);font:16px ui-monospace,Menlo,Consolas,monospace;padding:8px 10px;outline:0}
 .fx:focus{background:var(--cell)}
 .gwrap{overflow:auto;outline:0;max-height:440px;position:relative;user-select:none}
@@ -141,7 +141,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .hdemo{background:var(--cell);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 48px -30px rgba(0,0,0,.55);overflow:hidden;position:relative}
 .dbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--head);min-height:44px}
 .dnb{font:600 13px Inter,sans-serif;color:var(--muted);border-right:1px solid var(--line);padding-right:10px}
-.dfx{font:italic 600 13px Georgia,serif;color:var(--muted)}
+.dfx{font:italic 600 13px Inter,sans-serif;color:var(--muted)}
 .dtype{font:500 14px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dtype::after{content:"";display:inline-block;width:2px;height:15px;background:var(--slate);margin-left:1px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -193,7 +193,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <body>
 <header class="top"><div class="wrap">
  <a class="brand" href="#top"><span class="tab"></span>셀마스터<small class="en">Cell Master</small></a>
- <nav class="links"><a href="#exam">맛보기 시험</a><a href="#pro">정식 버전</a><a href="#faq">자주 묻는 질문</a></nav>
+ <nav class="links"><a href="#exam">맛보기 시험</a><a href="practice/">함수 연습장</a><a href="#pro">정식 버전</a><a href="#faq">자주 묻는 질문</a></nav>
 </div></header>
 <main id="top">
 <section class="band hero"><div class="wrap hgrid">
@@ -265,6 +265,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="sticky"><a class="btn ghost" href="#exam" id="stExam">모의시험 풀기</a><a class="btn" data-signup="sticky" href="#">출시 알림 받기</a></div>
 <footer class="band"><div class="wrap">
  <span>셀마스터 Cell Master — 컴활 2급 실기 계산작업 연습</span>
+ <span><a href="practice/">무료 함수 연습장</a> · 문의: <a href="mailto:cellmastery@gmail.com">cellmastery@gmail.com</a></span>
  <span>대한상공회의소·Microsoft와 무관한 개인 학습 서비스 · Microsoft Excel은 Microsoft의 상표입니다</span>
 </div></footer>
 <script>
