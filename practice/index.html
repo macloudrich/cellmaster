@@ -202,6 +202,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .syncnote{font-size:14px;color:var(--muted)}
 @media(max-width:900px){#toExam{display:none}.authbox{grid-template-columns:1fr;gap:26px}.daily{grid-template-columns:minmax(0,1fr)}.daily .dd{grid-row:auto;justify-self:start}.daily em,.daily b{grid-column:auto;grid-row:auto}}
 @media(max-width:600px){.top .wrap{flex-wrap:wrap;height:auto;gap:0 10px;padding-top:8px}.brand{order:1}.acct{order:2;margin-left:auto;padding:4px 12px;font-size:13px;max-width:120px}.links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;margin:4px 0 2px;scrollbar-width:none}.links a{padding:8px 10px;white-space:nowrap;font-size:14.5px}.side{top:96px;max-height:calc(100vh - 96px)}}
+.fc .face{justify-content:flex-start;overflow:hidden}
+.fc .face>*{flex-shrink:0}
+.fc .face.front{justify-content:center}
+.front .fw{margin:16px 0 0;color:var(--muted);font-size:15.5px;max-width:520px;line-height:1.6}
+.back .fd{margin:8px 0 10px}
+.fx-when{font-size:15px;line-height:1.6;margin-bottom:12px}
+.fx-when b,.ftip b{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.fx-when b{background:var(--slate);color:#fff}
+.ftip{font-size:14.5px;line-height:1.6;margin:12px 0 0;color:var(--muted)}
+.ftip b{background:var(--red);color:#fff}
+.ms{overflow-x:auto;max-width:100%;align-self:flex-start;padding:1px}
+.ms table{border:1px solid var(--line)}
+.ms table{border-collapse:collapse;font:13.5px Inter,"Noto Sans KR",sans-serif}
+.ms th,.ms td{border:1px solid var(--line);padding:5px 9px;white-space:nowrap;height:28px}
+.ms th{background:var(--head,rgba(127,127,127,.1));color:var(--muted);font-weight:600;font-size:12px;text-align:center;min-width:26px}
+.ms td{min-width:56px;background:var(--bg)}
+.ms td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ms td.hd{font-weight:700}
+.ms td.h0{background:light-dark(#dcecf6,#173244)}
+.ms td.h1{background:light-dark(#fbe7c6,#3d2f12)}
+.ms td.h2{background:light-dark(#d8efdc,#163522)}
+.ms td.out{outline:2.5px solid var(--red);outline-offset:-2px;font-weight:800}
+.msf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:14px}
+.msf>b{font:700 12.5px Inter,sans-serif;color:#fff;background:var(--red);border-radius:4px;padding:2px 7px}
+.msf code{font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.msf code .h0{color:light-dark(#1f6b94,#7cc3e6);background:light-dark(#dcecf6,#173244);border-radius:3px;padding:0 2px}
+.msf code .h1{color:light-dark(#8a5a00,#f0c069);background:light-dark(#fbe7c6,#3d2f12);border-radius:3px;padding:0 2px}
+.msf code .h2{color:light-dark(#2c7a3f,#86d39a);background:light-dark(#d8efdc,#163522);border-radius:3px;padding:0 2px}
+.fc{max-width:760px}.fcnav{max-width:760px}
+@media(max-width:600px){.fc .face{padding:18px}.syn{font-size:16px}}
 </style>
 </head>
 <body>
@@ -644,6 +674,93 @@ const CARDS=[
  ['ROUND','분석','=ROUND(값, 자릿수)','반올림. 자릿수가 음수면 10·100·1000 단위.','=ROUND(4985,-3)'],
  ['$ 절대 참조','기본','$열$행','복사해도 바뀌지 않는 참조. 입력 중 F4로 전환합니다.','=B2*$F$1']
 ].map(([n,c,syn,d,ex])=>({n,c,syn,d,ex}));
+/* ---------- 함수 카드 상세: 언제 쓰나요 · 주의할 점 · 예제 표 ----------
+   rows: 예제 표(A1부터), at: 결과 칸, f: 결과 칸 수식, hl: 수식 속 범위(색으로 표시), fmt: 칸 서식 */
+const CARD_X={
+'SUM':{w:'매출 합계, 지출 총액처럼 여러 칸의 숫자를 한 번에 더할 때 씁니다. 표 맨 아래 ‘합계’ 칸에 가장 많이 들어가요.',tip:'글자와 빈칸은 건너뜁니다. 떨어진 범위는 쉼표로 이어 =SUM(B2:B4,D2:D4)처럼 써요.',
+ rows:[['항목','금액'],['식비',412000],['교통',86500],['통신',59000],['구독',27900],['합계','']],at:'B6',f:'=SUM(B2:B5)',hl:['B2:B5']},
+'AVERAGE':{w:'반 평균 점수, 월평균 매출처럼 ‘보통 어느 정도인지’ 볼 때 씁니다.',tip:'빈칸과 글자는 빠지지만 0은 계산에 들어갑니다. 결석을 0으로 적으면 평균이 내려가요.',
+ rows:[['이름','점수'],['김하늘',78],['이도윤','결석'],['박서연',85],['최민준',64],['평균','']],at:'B6',f:'=AVERAGE(B2:B5)',hl:['B2:B5'],fmt:{B6:'comma'}},
+'MAX / MIN':{w:'최고 점수, 최저 매출처럼 가장 크거나 작은 값을 찾을 때 씁니다. 둘을 빼면 최고와 최저의 차이를 바로 구할 수 있어요.',tip:'‘두 번째로 큰 값’처럼 순서가 필요하면 LARGE·SMALL을 쓰세요.',
+ rows:[['지점','매출(만 원)'],['강남',412],['홍대',388],['잠실',451],['종로',297],['최고-최저','']],at:'B6',f:'=MAX(B2:B5)-MIN(B2:B5)',hl:['B2:B5']},
+'COUNT':{w:'시험을 본 인원, 금액이 입력된 거래 건수처럼 ‘숫자가 들어 있는 칸’만 셀 때 씁니다.',tip:'‘결석’ 같은 글자와 빈칸은 세지 않아요. 글자까지 모두 세려면 COUNTA를 쓰세요.',
+ rows:[['이름','점수'],['김하늘',78],['이도윤','결석'],['박서연',85],['최민준',''],['응시 인원','']],at:'B6',f:'=COUNT(B2:B5)',hl:['B2:B5']},
+'COUNTA':{w:'명단 인원, 제출한 사람 수처럼 내용이 있는 칸을 모두 셀 때 씁니다.',tip:'스페이스 한 칸만 들어간 셀도 ‘비어 있지 않음’으로 세어져요.',
+ rows:[['이름','과제 제출'],['김하늘','O'],['이도윤',''],['박서연','O'],['최민준','O'],['제출 인원','']],at:'B6',f:'=COUNTA(B2:B5)',hl:['B2:B5']},
+'COUNTIF':{w:'80점 이상 인원, ‘서울’ 고객 수처럼 조건 하나에 맞는 개수를 셀 때 씁니다.',tip:'비교 조건은 따옴표로 감싸요(">=80"). 다른 칸의 값과 비교하려면 ">="&E1처럼 이어 붙입니다.',
+ rows:[['이름','점수'],['김하늘',78],['이도윤',92],['박서연',85],['최민준',64],['80점 이상','']],at:'B6',f:'=COUNTIF(B2:B5,">=80")',hl:['B2:B5']},
+'COUNTIFS':{w:'‘서울이면서 80점 이상’처럼 여러 조건을 모두 만족하는 개수를 셀 때 씁니다.',tip:'범위들의 행 수가 같아야 해요. 조건은 모두 ‘그리고’로 묶입니다.',
+ rows:[['이름','지역','점수'],['김하늘','서울',78],['이도윤','부산',92],['박서연','서울',85],['최민준','서울',91],['서울·80점↑','','']],at:'C6',f:'=COUNTIFS(B2:B5,"서울",C2:C5,">=80")',hl:['B2:B5','C2:C5']},
+'SUMIF':{w:'품목별·지점별 매출처럼 한 가지 기준으로 나눠서 더할 때 씁니다.',tip:'순서는 (조건범위, 조건, 합계범위)예요. 합계범위를 빼면 조건범위 자체를 더합니다.',
+ rows:[['품목','매출'],['커피',4500],['케이크',6000],['커피',9000],['커피',4500],['커피 합계','']],at:'B6',f:'=SUMIF(A2:A5,"커피",B2:B5)',hl:['A2:A5','B2:B5']},
+'SUMIFS':{w:'‘강남 지점의 커피 매출’처럼 조건 두 개 이상을 모두 만족하는 값만 더할 때 씁니다.',tip:'SUMIF와 달리 합계범위가 맨 앞에 와요. 순서를 가장 많이 헷갈리는 함수입니다.',
+ rows:[['품목','지점','매출'],['커피','강남',4500],['커피','홍대',9000],['케이크','강남',6000],['커피','강남',4500],['강남 커피','','']],at:'C6',f:'=SUMIFS(C2:C5,A2:A5,"커피",B2:B5,"강남")',hl:['C2:C5','A2:A5','B2:B5']},
+'IF':{w:'합격/불합격, 목표 달성 여부처럼 조건에 따라 다른 값을 보여 줄 때 씁니다.',tip:'글자 결과는 따옴표로 감싸요. 아무것도 안 보이게 하려면 ""(빈 문자열)을 넣습니다.',
+ rows:[['이름','점수','결과'],['김하늘',78,''],['이도윤',52,'=IF(B3>=60,"통과","재시험")']],at:'C2',f:'=IF(B2>=60,"통과","재시험")',hl:['B2']},
+'AND / OR':{w:'‘필기와 실기 모두 60점 이상’(AND), ‘둘 중 하나라도’(OR)처럼 조건 여러 개를 묶을 때 씁니다. 대개 IF 안에 넣어요.',tip:'결과는 TRUE/FALSE예요. =IF(AND(…),"합격","")처럼 IF와 짝을 이뤄 씁니다.',
+ rows:[['이름','필기','실기','둘 다 60↑'],['김하늘',72,65,''],['이도윤',80,55,'=AND(B3>=60,C3>=60)']],at:'D2',f:'=AND(B2>=60,C2>=60)',hl:['B2','C2']},
+'IFS':{w:'점수 구간별 등급(A·B·C)처럼 갈래가 세 개 이상일 때 씁니다. IF를 겹쳐 쓰는 것보다 읽기 쉬워요.',tip:'위에서부터 처음 참인 조건의 값을 돌려줍니다. 마지막에 TRUE를 두면 ‘나머지 전부’가 돼요.',
+ rows:[['이름','점수','등급'],['김하늘',85,''],['이도윤',93,'=IFS(B3>=90,"A",B3>=80,"B",TRUE,"C")'],['박서연',71,'=IFS(B4>=90,"A",B4>=80,"B",TRUE,"C")']],at:'C2',f:'=IFS(B2>=90,"A",B2>=80,"B",TRUE,"C")',hl:['B2']},
+'IFERROR':{w:'0으로 나누기(#DIV/0!), 찾는 값 없음(#N/A)처럼 오류가 날 수 있는 수식을 깔끔하게 보여 줄 때 씁니다.',tip:'진짜 실수까지 가려질 수 있으니, 오류가 날 것을 알고 있는 곳에만 쓰세요.',
+ rows:[['매출','방문자','1인당 매출'],[120000,40,'=IFERROR(A2/B2,"-")'],[0,0,'']],at:'C3',f:'=IFERROR(A3/B3,"-")',hl:['A3','B3']},
+'SWITCH':{w:'코드 S→영업, M→마케팅처럼 정해진 값을 다른 이름으로 바꿔 보여 줄 때 씁니다.',tip:'마지막 기본값을 빼면, 맞는 경우가 없을 때 #N/A 오류가 나요.',
+ rows:[['코드','부서'],['S',''],['M','=SWITCH(A3,"S","영업","M","마케팅","기타")'],['X','=SWITCH(A4,"S","영업","M","마케팅","기타")']],at:'B2',f:'=SWITCH(A2,"S","영업","M","마케팅","기타")',hl:['A2']},
+'VLOOKUP':{w:'상품코드로 상품명·단가를, 사번으로 이름을 찾아올 때 씁니다. 세로로 긴 목록표에서 찾아요.',tip:'찾는 값은 표의 첫 열에 있어야 해요. 정확히 찾으려면 마지막에 FALSE, 아래로 채울 거라면 표 범위를 $로 고정하세요.',
+ rows:[['코드','상품명','단가','','찾을 코드','상품명'],['P01','텀블러',15000,'','P03',''],['P02','머그컵',9000],['P03','에코백',12000]],at:'F2',f:'=VLOOKUP(E2,A2:C4,2,FALSE)',hl:['E2','A2:C4']},
+'HLOOKUP':{w:'월별·분기별처럼 항목이 가로로 나열된 표에서 값을 찾을 때 씁니다.',tip:'찾는 값은 표의 첫 행에 있어야 해요. 세로로 된 표라면 VLOOKUP을 쓰세요.',
+ rows:[['월','1월','2월','3월'],['매출',320,410,385],['비용',210,260,240],['3월 비용','']],at:'B4',f:'=HLOOKUP("3월",A1:D3,3,FALSE)',hl:['A1:D3']},
+'XLOOKUP':{w:'VLOOKUP을 대신하는 최신 함수예요. 열 번호를 셀 필요가 없고, 찾을 열보다 왼쪽에 있는 값도 가져옵니다.',tip:'엑셀 2021과 Microsoft 365부터 쓸 수 있어요. 예전 버전 파일을 다룬다면 INDEX·MATCH도 익혀 두세요.',
+ rows:[['사번','이름','부서','','찾을 이름','사번'],['E101','김하늘','영업','','박서연',''],['E102','이도윤','개발'],['E103','박서연','기획']],at:'F2',f:'=XLOOKUP(E2,B2:B4,A2:A4)',hl:['E2','B2:B4','A2:A4']},
+'INDEX':{w:'범위에서 n번째 값을 꺼낼 때 씁니다. 혼자보다는 MATCH와 짝을 이뤄 ‘찾기’ 조합으로 많이 써요.',tip:'INDEX(범위, 행, 열)처럼 쓰면 가로세로 표에서 교차하는 칸도 꺼낼 수 있어요.',
+ rows:[['사번','이름','부서','','세 번째 부서'],['E101','김하늘','영업','',''],['E102','이도윤','개발'],['E103','박서연','기획']],at:'E2',f:'=INDEX(C2:C4,3)',hl:['C2:C4']},
+'MATCH':{w:'값이 목록의 몇 번째에 있는지 알아낼 때 씁니다. 그 숫자를 INDEX에 넘기면 어느 방향으로든 찾을 수 있어요.',tip:'정확히 찾으려면 마지막 인수를 0으로 두세요. 빼면 근사 일치로 동작해 엉뚱한 위치가 나올 수 있어요.',
+ rows:[['이름','','찾을 이름','위치'],['김하늘','','박서연',''],['이도윤'],['박서연'],['최민준']],at:'D2',f:'=MATCH(C2,A2:A5,0)',hl:['C2','A2:A5']},
+'LEN':{w:'아이디·코드의 길이 확인, 입력 글자 수 제한 검사처럼 글자 수를 셀 때 씁니다.',tip:'공백도 한 글자로 셉니다. 앞뒤 공백이 의심되면 TRIM과 함께 써 보세요.',
+ rows:[['아이디','글자 수'],['cellmaster',''],['excel 2026','=LEN(A3)']],at:'B2',f:'=LEN(A2)',hl:['A2']},
+'LEFT / RIGHT':{w:'주문번호 앞의 지역 코드, 전화번호 뒤 4자리처럼 앞이나 뒤에서 정해진 글자 수만큼 떼어 낼 때 씁니다.',tip:'결과는 글자예요. 숫자로 계산하려면 VALUE로 바꾸거나 1을 곱하세요.',
+ rows:[['주문번호','지역','일련번호'],['SEOUL-2026-0412','','=RIGHT(A2,4)'],['BUSAN-2026-0087','=LEFT(A3,5)','=RIGHT(A3,4)']],at:'B2',f:'=LEFT(A2,5)',hl:['A2']},
+'MID':{w:'코드 가운데의 연도나 번호처럼 중간 위치의 글자를 꺼낼 때 씁니다.',tip:'(텍스트, 시작 위치, 글자 수) 순서예요. 시작 위치는 1부터 셉니다.',
+ rows:[['주문번호','연도'],['SEOUL-2026-0412',''],['BUSAN-2025-0087','=MID(A3,7,4)']],at:'B2',f:'=MID(A2,7,4)',hl:['A2']},
+'FIND':{w:'@나 - 같은 구분 기호의 위치를 찾을 때 씁니다. LEFT·MID와 함께 써서 앞부분이나 뒷부분을 잘라내요.',tip:'대소문자를 구분합니다. 구분하지 않으려면 SEARCH를 쓰세요.',
+ rows:[['이메일','@ 위치','아이디'],['hana@cell.kr','','=LEFT(A2,FIND("@",A2)-1)'],['doyun.lee@mail.com','=FIND("@",A3)','=LEFT(A3,FIND("@",A3)-1)']],at:'B2',f:'=FIND("@",A2)',hl:['A2']},
+'SUBSTITUTE':{w:'전화번호의 하이픈 지우기, 특정 단어를 한꺼번에 바꾸기처럼 글자를 다른 글자로 바꿀 때 씁니다.',tip:'새것 자리에 ""를 넣으면 ‘지우기’가 돼요.',
+ rows:[['전화번호','숫자만'],['010-2345-6789',''],['02-555-1234','=SUBSTITUTE(A3,"-","")']],at:'B2',f:'=SUBSTITUTE(A2,"-","")',hl:['A2']},
+'TEXTJOIN':{w:'여러 칸에 흩어진 태그나 이름을 쉼표로 묶어 한 칸에 보여 줄 때 씁니다.',tip:'두 번째 인수 TRUE는 ‘빈칸 건너뛰기’예요. 엑셀 2019 이상에서 쓸 수 있습니다.',
+ rows:[['태그','합친 결과'],['엑셀',''],['함수'],[''],['자격증']],at:'B2',f:'=TEXTJOIN(", ",TRUE,A2:A5)',hl:['A2:A5']},
+'PROPER / UPPER':{w:'영문 이름이나 코드의 대소문자를 한 가지 모양으로 맞출 때 씁니다. 데이터를 정리할 때 자주 써요.',tip:'모두 소문자로 바꾸려면 LOWER를 씁니다. 한글에는 영향이 없어요.',
+ rows:[['입력','PROPER','UPPER'],['grace hopper','','=UPPER(A2)'],['ab-12x','=PROPER(A3)','=UPPER(A3)']],at:'B2',f:'=PROPER(A2)',hl:['A2']},
+'DATE':{w:'연·월·일이 서로 다른 칸에 적혀 있을 때 하나의 날짜로 합칩니다. 날짜로 만들어야 기간 계산을 할 수 있어요.',tip:'월에 13을 넣으면 다음 해 1월로 넘어갑니다. 이 성질로 ‘다음 달’ 날짜를 쉽게 구할 수 있어요.',
+ rows:[['연','월','일','날짜'],[2026,3,15,'']],at:'D2',f:'=DATE(A2,B2,C2)',hl:['A2','B2','C2'],fmt:{D2:'date'}},
+'DATEDIF':{w:'근속 연수, 나이, 계약 개월 수처럼 두 날짜 사이의 ‘꽉 찬’ 기간을 셀 때 씁니다.',tip:'단위는 "Y"(햇수)·"M"(개월)·"D"(일수)예요. 함수 목록에 나오지 않는 함수라 직접 입력해야 합니다.',
+ rows:[['입사일','기준일','근속 연수'],[D('2019-04-01'),D('2026-11-29'),'']],at:'C2',f:'=DATEDIF(A2,B2,"Y")',hl:['A2','B2'],fmt:{A2:'date',B2:'date'}},
+'LARGE / SMALL':{w:'2등 점수, 하위 세 번째 실적처럼 ‘k번째로’ 크거나 작은 값을 찾을 때 씁니다.',tip:'k가 1이면 MAX·MIN과 같은 결과가 나와요.',
+ rows:[['영업사원','실적'],['김하늘',412],['이도윤',388],['박서연',451],['최민준',297],['2위 실적','']],at:'B6',f:'=LARGE(B2:B5,2)',hl:['B2:B5']},
+'ROUND':{w:'평균을 소수 첫째 자리까지, 금액을 천 원 단위로 맞출 때 씁니다.',tip:'자릿수 1은 소수 첫째 자리, 0은 정수, -3은 천 단위예요. 버림은 ROUNDDOWN, 올림은 ROUNDUP을 씁니다.',
+ rows:[['값','소수 1자리','천 단위'],[4985.67,'','=ROUND(A2,-3)']],at:'B2',f:'=ROUND(A2,1)',hl:['A2']},
+'$ 절대 참조':{w:'수식을 아래나 옆으로 채울 때, 세율·단가표처럼 움직이면 안 되는 칸을 고정합니다.',tip:'입력 중 F4를 누를 때마다 $E$2 → E$2 → $E2 → E2 순서로 바뀌어요.',
+ rows:[['상품','가격','부가세','','세율'],['키보드',45000,'','',0.1],['마우스',25000,'=B3*$E$2'],['모니터',230000,'=B4*$E$2']],at:'C2',f:'=B2*$E$2',hl:['B2','$E$2']}
+};
+function cellsOfRange(t){const r=t.replace(/\$/g,'').split(':'),a=parseRef(r[0]),b=parseRef(r[1]||r[0]),o=new Set;
+ for(let rr=Math.min(a.r,b.r);rr<=Math.max(a.r,b.r);rr++)for(let cc=Math.min(a.c,b.c);cc<=Math.max(a.c,b.c);cc++)o.add(refOf(cc,rr));return o}
+function sheetPic(x){
+ const cells=T(x.rows);cells[x.at]=x.f;const bk=new Book(cells);
+ let mr=x.rows.length,mc=Math.max(...x.rows.map(r=>r.length));const at=parseRef(x.at);mr=Math.max(mr,at.r);mc=Math.max(mc,at.c);
+ const hl=(x.hl||[]).map((t,i)=>({t,i,set:cellsOfRange(t)}));
+ const show=ref=>{const v=bk.val(ref),f=(x.fmt||{})[ref];return fmtVal(v,f||(typeof v==='number'&&Math.abs(v)>=1000?'comma':''))};
+ let h='<div class="ms" role="img" aria-label="예제 표"><table><thead><tr><th></th>';
+ for(let c=1;c<=mc;c++)h+=`<th>${refOf(c,1).replace(/\d+/,'')}</th>`;
+ h+='</tr></thead><tbody>';
+ for(let r=1;r<=mr;r++){h+=`<tr><th>${r}</th>`;
+  for(let c=1;c<=mc;c++){const ref=refOf(c,r),k=hl.find(o=>o.set.has(ref)),v=show(ref),num=typeof bk.val(ref)==='number';
+   h+=`<td class="${k?'h'+k.i:''}${ref===x.at?' out':''}${num?' n':''}${r===1?' hd':''}">${esc(v)}</td>`}
+  h+='</tr>'}
+ h+='</tbody></table></div>';
+ let f=esc(x.f);const toks=[...hl].sort((a,b)=>b.t.length-a.t.length);const marks=[];
+ toks.forEach(o=>{f=f.split(esc(o.t)).join('\u0000'+marks.length+'\u0001');marks.push(`<span class="h${o.i}">${esc(o.t)}</span>`)});
+ f=f.replace(/\u0000(\d+)\u0001/g,(m,i)=>marks[i]);
+ h+=`<div class="msf"><b>${x.at}</b><code>${f}</code><span>→ <b>${esc(show(x.at))}</b></span></div>`;
+ return h}
+
 
 /* ---------- 저장 ---------- */
 const KEY='kan-excel-v1';
@@ -1073,7 +1190,7 @@ function renderDash(){
 let C={i:0,cat:'전체',list:CARDS};
 function renderCards(){
  const cats=['전체',...new Set(CARDS.map(c=>c.c))];
- app.innerHTML=`<section class="band"><div class="wrap"><h1>함수 카드</h1><p class="lead">카드를 눌러 뒤집고, 방향키로 넘기세요. 문법을 외울 때 좋습니다.</p>
+ app.innerHTML=`<section class="band"><div class="wrap"><h1>함수 카드</h1><p class="lead">앞면에서 함수 이름과 쓰임새를 떠올려 보고, 카드를 눌러 뒤집으면 문법과 예제 표가 나옵니다. 방향키로 넘길 수 있어요.</p>
   <div class="chips">${cats.map(c=>`<button class="chip${c===C.cat?' on':''}" data-cat="${c}">${c}</button>`).join('')}</div>
   <div class="fc" tabindex="0" role="button" aria-label="카드 뒤집기"><div class="fci"><div class="face front"></div><div class="face back"></div></div></div>
   <div class="fcnav"><span id="fcn"></span><button class="btn ghost" id="cprev">← 이전</button><button class="btn ghost" id="cflip">뒤집기</button><button class="btn ghost" id="cshuf">섞기</button><button class="btn" id="cnext">다음 →</button></div></div></section>`;
@@ -1084,11 +1201,17 @@ function renderCards(){
  $('#cshuf').onclick=()=>{C.list=[...C.list].sort(()=>Math.random()-.5);C.i=0;draw()};
  draw()
 }
+function fitCard(){const fc=$('.fc');if(!fc)return;const b=fc.querySelector('.back'),f=fc.querySelector('.front');fc.style.height='auto';
+ const need=Math.max(330,b.scrollHeight+8,f.scrollHeight+8);fc.style.height=need+'px'}
+addEventListener('resize',()=>{if(document.body.dataset.view==='cards')fitCard()});
 function step(d){C.i=(C.i+d+C.list.length)%C.list.length;draw()}
 function draw(){
  const c=C.list[C.i],fc=$('.fc');fc.classList.remove('flip');
  fc.querySelector('.front').innerHTML=`<div class="fn">${esc(c.n)}</div><div class="cat">${esc(c.c)} · 눌러서 뒤집기</div>`;
- fc.querySelector('.back').innerHTML=`<div class="syn">${esc(c.syn)}</div><p>${esc(c.d)}</p><p class="muted">예: <code>${esc(c.ex)}</code></p>`;
+ const x=CARD_X[c.n];
+ fc.querySelector('.front').insertAdjacentHTML('beforeend',x?`<p class="fw">${esc(x.w)}</p>`:'');
+ fc.querySelector('.back').innerHTML=`<div class="syn">${esc(c.syn)}</div><p class="fd">${esc(c.d)}</p>${x?`<div class="fx-when"><b>이럴 때 써요</b> ${esc(x.w)}</div>${sheetPic(x)}<p class="ftip"><b>주의</b> ${esc(x.tip)}</p>`:`<p class="muted">예: <code>${esc(c.ex)}</code></p>`}`;
+ fitCard();
  $('#fcn').textContent=(C.i+1)+' / '+C.list.length
 }
 addEventListener('keydown',e=>{
