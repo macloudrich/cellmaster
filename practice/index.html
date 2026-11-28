@@ -673,7 +673,7 @@ const wrongList=()=>Object.keys(st.wrong).map(k=>{const[id,i]=k.split(':');retur
 
 /* ---------- 계정·동기화 (Firebase) ----------
    FB_CONFIG에 Firebase 웹 앱 설정을 넣으면 로그인·동기화·순위표가 켜집니다. 비워 두면 기능이 숨겨집니다. */
-const FB_CONFIG=null;
+const FB_CONFIG={apiKey:"AIzaSyDRKFEjlOobcsjewXHJs-Sgp_tE_new4TY",authDomain:"cellmaster-4ddc6.firebaseapp.com",projectId:"cellmaster-4ddc6",storageBucket:"cellmaster-4ddc6.firebasestorage.app",messagingSenderId:"787037916722",appId:"1:787037916722:web:cc58f85f16e7ce197bf62b"};
 const FBV='10.12.2';
 async function fbApi(){
  const b=`https://www.gstatic.com/firebasejs/${FBV}/`;
