@@ -116,7 +116,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .good .fbmsg strong{color:var(--slate)}.bad .fbmsg strong{color:var(--red)}
 .fbmsg .hint{display:block;color:var(--muted);font-size:14.5px}
 .done-card{border-top:2px solid var(--ink);padding-top:22px;max-width:640px}
-.done-card .big{font:800 clamp(48px,8vw,72px)/1 Inter,"Noto Sans KR",sans-serif;letter-spacing:-.03em;color:var(--slate)}
+.done-card div.big{font:800 clamp(48px,8vw,72px)/1 Inter,"Noto Sans KR",sans-serif;letter-spacing:-.03em;color:var(--slate)}
 /* dashboard */
 .dtop{border-bottom:1px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin:18px 0 24px}
@@ -169,19 +169,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media(prefers-reduced-motion:reduce){.fci,.bar i,.fb{transition:none}}
 .brand{white-space:nowrap}
 @media(max-width:700px){.brand .en{display:none}.links a{padding-left:8px;padding-right:8px;font-size:14.5px}}
-@media(max-width:420px){#toExam{display:none}}
+.top .wrap{gap:16px}
+.acct{flex:none;font:600 14px Inter,"Noto Sans KR",sans-serif;border:1.5px solid var(--line);border-radius:18px;padding:5px 14px;text-decoration:none;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.acct.in{border-color:var(--slate);color:var(--slate)}
+.links a.dot-new::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:5px;vertical-align:2px}
+.daily{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 22px;align-items:center;border:2px solid var(--ink);border-radius:8px;padding:18px 22px;text-decoration:none;max-width:860px}
+.daily .dd{font:800 13px Inter,sans-serif;letter-spacing:.04em;color:#fff;background:var(--red);border-radius:4px;padding:4px 8px;grid-row:1/3}
+.daily strong{font:800 20px Inter,"Noto Sans KR",sans-serif;letter-spacing:-.02em}
+.daily em{font-style:normal;color:var(--muted);font-size:14.5px;grid-column:2}
+.daily b{grid-row:1/3;grid-column:3;white-space:nowrap}
+.daily.ok{border-color:var(--slate)}.daily.ok .dd{background:var(--slate)}
+.revrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px;font-size:15px}
+.kh{margin-top:26px;border:1.5px solid var(--slate);border-radius:8px;padding:18px 20px;background:var(--okbg);max-width:640px}
+.kh .kt{font:800 13px Inter,"Noto Sans KR",sans-serif;color:var(--slate);letter-spacing:.02em}
+.kh code{display:block;margin:10px 0;padding:10px 12px;background:var(--cell);border:1px solid var(--line);border-radius:6px;font-size:14.5px;overflow-x:auto;white-space:nowrap}
+.kh p{margin:0 0 12px}
+.form{display:grid;gap:10px;max-width:380px;margin-top:14px}
+.form input[type=email],.form input[type=password],.form input[type=text]{font:16px Inter,"Noto Sans KR",sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--cell);color:var(--ink)}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;max-width:520px;margin:14px 0 6px}
+.agree input{margin-top:5px}
+.authbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:10px}
+.authbox h2{font-size:20px}
+.gbtn{background:var(--bg);color:var(--ink)}
+.msg{min-height:1.5em;font-size:14.5px;color:var(--muted)}.msg.err{color:var(--red)}
+.linkbtn{background:none;border:0;padding:0;color:var(--slate);font:inherit;text-decoration:underline;cursor:pointer}
+.board{width:100%;max-width:640px;border-collapse:collapse;margin-top:14px;font-size:15.5px}
+.board th,.board td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+.board th{font-size:13px;color:var(--muted);font-weight:600}
+.board td.r{text-align:right;font-variant-numeric:tabular-nums}
+.board tr.me td{background:var(--okbg);font-weight:700}
+.danger{border-color:var(--red);color:var(--red);background:transparent}
+.syncnote{font-size:14px;color:var(--muted)}
+@media(max-width:900px){#toExam{display:none}.authbox{grid-template-columns:1fr;gap:26px}.daily{grid-template-columns:minmax(0,1fr)}.daily .dd{grid-row:auto;justify-self:start}.daily em,.daily b{grid-column:auto;grid-row:auto}}
+@media(max-width:600px){.top .wrap{flex-wrap:wrap;height:auto;gap:0 10px;padding-top:8px}.brand{order:1}.acct{order:2;margin-left:auto;padding:4px 12px;font-size:13px;max-width:120px}.links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;margin:4px 0 2px;scrollbar-width:none}.links a{padding:8px 10px;white-space:nowrap;font-size:14.5px}.side{top:96px;max-height:calc(100vh - 96px)}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
  <a class="brand" href="#home"><span class="tab"></span>셀마스터 연습장<small class="en">Cell Master Practice</small></a>
- <nav class="links"><a href="#home" data-v="home">홈</a><a href="#learn" data-v="learn">학습</a><a href="#cards" data-v="cards">함수 카드</a><a href="../" id="toExam" onclick="gtag('event','exam_link_click',{from:'practice_nav'})">컴활 모의시험</a></nav>
- <a class="pts" id="pts" href="#learn"></a>
+ <nav class="links"><a href="#daily" data-v="daily" id="navDaily">오늘의 문제</a><a href="#learn" data-v="learn">학습</a><a href="#cards" data-v="cards">함수 카드</a><a href="#board" data-v="board" id="navBoard" hidden>순위</a><a href="../" id="toExam" onclick="gtag('event','exam_link_click',{from:'practice_nav'})">컴활 모의시험</a></nav>
+ <a class="pts" id="pts" href="#learn"></a><a class="acct" id="acct" href="#account" hidden>로그인</a>
 </div></header>
 <div id="app"></div>
 <footer class="band"><div class="wrap">
  <span>셀마스터 연습장 Cell Master Practice — 손으로 익히는 함수 연습장 · <a href="../">컴활 2급 계산작업 모의시험 풀기</a></span>
- <span>예제 데이터는 모두 연습용 가상 데이터입니다 · 진도는 이 브라우저에만 저장됩니다 · Microsoft와 무관하며 Microsoft Excel은 Microsoft의 상표입니다 · 문의: <a href="mailto:cellmastery@gmail.com">cellmastery@gmail.com</a></span>
+ <span>예제 데이터는 모두 연습용 가상 데이터입니다 · 진도는 이 브라우저에만 저장됩니다 · Microsoft와 무관하며 Microsoft Excel은 Microsoft의 상표입니다 · <a href="privacy.html">개인정보 처리방침</a> · 문의: <a href="mailto:cellmastery@gmail.com">cellmastery@gmail.com</a></span>
 </div></footer>
 <script>
 {
@@ -515,14 +547,68 @@ keys:{n:'필수 단축키',f:'Ctrl+B/I/U, Ctrl+Z, Ctrl+방향키, Alt+=',q:[
  {t:`어디에 있든 <kbd>Ctrl</kbd> + <kbd>Home</kbd>을 누르면 A1으로 돌아옵니다.<small>Home 키가 없는 맥 키보드는 <kbd>fn</kbd> + <kbd>⌘</kbd> + <kbd>←</kbd>.</small>`,d:KD,sel:'D6',k:'ctrl+home',h:'Ctrl + Home'},
  {t:`<kbd>Alt</kbd> + <kbd>=</kbd>는 자동 합계(SUM)를 넣습니다. 숫자 바로 아래인 <b>B6</b>에서 눌러 보세요.<small>맥은 <kbd>Option</kbd> + <kbd>=</kbd>.</small>`,d:KD,sel:'B6',k:'alt+=',h:'Alt를 누른 채 ='}]}
 };
+
+/* ---------- 실무 과제: 매출 분석 ---------- */
+const PJB=[['날짜','지역','제품','수량','담당','금액','','제품','단가'],
+ ['11/03','서울','모니터',3,'김하늘','','','모니터',230000],
+ ['11/04','부산','키보드',10,'이도윤','','','키보드',45000],
+ ['11/06','서울','마우스',25,'김하늘','','','마우스',25000],
+ ['11/07','대구','모니터',2,'박서준',''],
+ ['11/10','부산','마우스',12,'이도윤',''],
+ ['11/12','서울','키보드',8,'최유나','','','지역','매출 합계','건수'],
+ ['11/14','대구','키보드',6,'박서준','','','서울'],
+ ['11/18','부산','모니터',4,'이도윤','','','부산'],
+ ['11/21','서울','모니터',5,'최유나','','','대구'],
+ ['11/25','대구','마우스',15,'박서준',''],
+ [],['','','','','','','','지역 \\ 제품','모니터','키보드','마우스'],
+ ['','','','','','','','서울'],['','','','','','','','부산'],['','','','','','','','대구'],
+ [],['','','','','','','','최고 매출 담당']];
+const PJF=(()=>{const f={};for(let r=2;r<=11;r++)f['F'+r]='comma';for(let r=2;r<=4;r++)f['I'+r]='comma';for(let r=8;r<=10;r++)f['I'+r]='comma';
+ for(const c of'IJK')for(let r=14;r<=16;r++)f[c+r]='comma';return f})();
+const PJA={amt:r=>`=D${r}*XLOOKUP(C${r},$H$2:$H$4,$I$2:$I$4)`,sum:r=>`=SUMIFS($F$2:$F$11,$B$2:$B$11,H${r})`,cnt:r=>`=COUNTIFS($B$2:$B$11,H${r})`,
+ x:(c,r)=>`=SUMIFS($F$2:$F$11,$B$2:$B$11,$H${r},$C$2:$C$11,${c}$13)`};
+function pj(step){let d=PJB.map(r=>[...r]);const put=(ref,v)=>{d=set(d,ref,v)};
+ if(step>1)for(let r=2;r<=10;r++)put('F'+r,PJA.amt(r));
+ if(step>2)put('F11',PJA.amt(11));
+ if(step>3)for(let r=8;r<=10;r++)put('I'+r,PJA.sum(r));
+ if(step>4)for(let r=8;r<=10;r++)put('J'+r,PJA.cnt(r));
+ if(step>5)for(const c of'IJK')for(let r=14;r<=16;r++)if(!(c==='K'&&r===16))put(c+r,PJA.x(c,r));
+ if(step>6)put('K16',PJA.x('K',16));
+ return d}
+LES.proj={n:'매출 분석 종합 과제',f:'XLOOKUP → SUMIFS → COUNTIFS → 교차 요약표',q:[
+ {t:`실무 과제입니다. 표 하나로 매출 보고서를 끝까지 만들어 봅니다.<br>먼저 금액. <b>F2</b>에 수량 × 단가를 구하되, 단가는 오른쪽 단가표(H2:I4)에서 <code>XLOOKUP</code>으로 찾아오세요.<small>단가표 범위에는 <code>$</code>를 붙이세요. 다음 단계에서 아래 행으로 복사해도 단가표가 움직이지 않아야 합니다.</small>`,d:pj(1),fmt:PJF,at:'F2',a:PJA.amt(2),must:['XLOOKUP'],mt:['$H$2:$H$4','$I$2:$I$4'],h:'=D2*XLOOKUP(C2,$H$2:$H$4,$I$2:$I$4)'},
+ {t:`F3~F10은 같은 수식을 복사해 채워 두었습니다. 마지막 행 <b>F11</b>도 같은 구조로 채우세요.<small>수식을 아래로 복사하면 D2·C2는 D11·C11로 바뀌고, $가 붙은 단가표는 그대로입니다.</small>`,d:pj(2),fmt:PJF,at:'F11',a:PJA.amt(11),must:['XLOOKUP'],mt:['$H$2:$H$4','$I$2:$I$4'],h:'F2 수식에서 행 번호만 11로'},
+ {t:`이제 지역별 요약. <b>I8</b>에 서울(H8)의 매출 합계를 <code>SUMIFS</code>로 구하세요.<small><code>SUMIFS(합계범위, 조건범위, 조건)</code> 순서입니다. 합계·조건 범위에 $를 붙여 두면 I9·I10으로 그대로 복사할 수 있어요.</small>`,d:pj(3),fmt:PJF,at:'I8',a:PJA.sum(8),must:['SUMIFS'],h:'=SUMIFS($F$2:$F$11,$B$2:$B$11,H8)'},
+ {t:`<b>J8</b>에 서울의 판매 건수를 <code>COUNTIFS</code>로 세어 보세요.`,d:pj(4),fmt:PJF,at:'J8',a:PJA.cnt(8),must:['COUNTIFS'],h:'=COUNTIFS($B$2:$B$11,H8)'},
+ {t:`피벗 테이블이 만들어 주는 ‘지역 × 제품’ 표를 수식으로 만들어 봅니다. <b>I14</b>에 서울·모니터 매출을 구하세요.<small>지역은 H열에, 제품은 13행에 있습니다. <code>$H14</code>(열 고정)와 <code>I$13</code>(행 고정)처럼 <b>혼합 참조</b>를 쓰면 수식 하나를 표 전체에 복사할 수 있어요.</small>`,d:pj(5),fmt:PJF,at:'I14',a:PJA.x('I',14),must:['SUMIFS'],mt:['$H14','I$13'],h:'=SUMIFS($F$2:$F$11,$B$2:$B$11,$H14,$C$2:$C$11,I$13)'},
+ {t:`나머지 칸은 I14 수식을 복사해 채웠습니다. 반대쪽 끝 <b>K16</b>(대구·마우스)을 직접 입력해 보세요. 복사했다면 어떤 수식이 되었을지 생각해 보는 문제입니다.`,d:pj(6),fmt:PJF,at:'K16',a:PJA.x('K',16),must:['SUMIFS'],mt:['$H16','K$13'],h:'$H는 그대로, 행은 16 / 열은 K, $13은 그대로'},
+ {t:`마지막. <b>I18</b>에 금액이 가장 큰 거래의 담당자 이름을 구하세요. <code>MAX</code>로 가장 큰 금액을 찾고, 그 금액을 <code>XLOOKUP</code>으로 찾아 E열 이름을 돌려받습니다.`,d:pj(7),fmt:PJF,at:'I18',a:'=XLOOKUP(MAX(F2:F11),F2:F11,E2:E11)',must:['XLOOKUP','MAX'],h:'=XLOOKUP(MAX(F2:F11),F2:F11,E2:E11)'}]};
 const TRACKS=[
  {n:'기초',d:'수식 쓰는 법과 가장 많이 쓰는 함수',ids:['basics','sum','stats','abs']},
  {n:'조건과 집계',d:'조건에 맞는 것만 세고 더하기',ids:['count','sumif','logic','ifadv']},
  {n:'찾기와 참조',d:'다른 표에서 값 가져오기',ids:['vlookup','xlookup']},
  {n:'텍스트와 날짜',d:'문자열 다듬기와 날짜 계산',ids:['textx','textc','date']},
  {n:'분석',d:'순위·중앙값·반올림',ids:['stats2']},
- {n:'단축키',d:'손에 익혀야 빨라지는 키 조합',ids:['keys']}];
+ {n:'단축키',d:'손에 익혀야 빨라지는 키 조합',ids:['keys']},
+ {n:'실무 과제',d:'데이터 하나로 보고서를 끝까지 완성',ids:['proj']}];
 const ORDER=TRACKS.flatMap(t=>t.ids);
+/* ---------- 컴활 2급 연결 ---------- */
+const KH={
+ abs:{f:'$ 절대·혼합 참조',ex:'=C3*VLOOKUP(B3,$F$3:$G$6,2,FALSE)',d:'계산작업은 첫 칸 수식을 아래로 채워 범위 전체를 채점합니다. $가 빠지면 첫 칸만 맞고 나머지가 틀려요.'},
+ count:{f:'COUNTIF',ex:'=COUNTIF($C$3:$C$12,">=80")&"명"',d:'조건에 맞는 개수를 세고 뒤에 단위(명·개)를 붙이는 형태가 자주 나옵니다.'},
+ sumif:{f:'SUMIF·AVERAGEIF',ex:'=SUMIF($B$3:$B$10,E3,$C$3:$C$10)&"개"',d:'조건별 합계를 구해 단위를 붙이는 문제. 범위에 $를 빠뜨리기 쉬운 단골 유형입니다.'},
+ logic:{f:'IF·AND·OR',ex:'=IF(AND(C3>=60,D3>=60),"합격","")',d:'두 조건을 동시에 만족할 때만 표시하고, 아니면 빈칸("")으로 두는 형태가 많아요.'},
+ ifadv:{f:'중첩 IF',ex:'=IF(D3>=90,"우수",IF(D3>=70,"보통","노력"))',d:'점수 구간에 따라 등급을 나누는 문제. 큰 조건부터 차례로 확인합니다.'},
+ vlookup:{f:'VLOOKUP·HLOOKUP',ex:'=C3*VLOOKUP(B3,$F$3:$G$6,2,FALSE)',d:'다른 표에서 단가·비율을 찾아와 계산에 곱하는 형태가 대표적입니다.'},
+ textx:{f:'MID·LEFT + CHOOSE',ex:'=CHOOSE(MID(A3,2,1),"본사","지사","연구소")',d:'코드의 특정 글자를 꺼내 구분 이름으로 바꾸는 문제가 자주 나옵니다.'},
+ textc:{f:'& 연결·문자 함수',ex:'=UPPER(LEFT(A3,2))&"-"&B3',d:'문자를 잘라 합치고 형식을 맞추는 문제. 결과 모양을 정확히 맞춰야 정답입니다.'},
+ date:{f:'날짜 함수',ex:'=YEAR(TODAY())-YEAR(C3)&"년"',d:'연도·월을 꺼내 근속연수나 나이를 계산하는 형태가 나옵니다.'},
+ stats:{f:'ROUND + 집계',ex:'=ROUND(DAVERAGE(A2:D10,4,F2:F3),0)',d:'평균을 구한 뒤 자릿수를 맞춰 반올림하는 문제. 데이터베이스 함수(DAVERAGE 등)와 자주 섞입니다.'},
+ stats2:{f:'RANK.EQ·LARGE',ex:'=RANK.EQ(D3,$D$3:$D$12)&"위"',d:'순위를 구해 단위를 붙이는 형태. 순위 범위의 $가 핵심입니다.'}};
+function khHtml(id){const k=KH[id];if(!k)return'';
+ return `<div class="kh"><div class="kt">이 함수, 컴활 2급 실기에선 이렇게 나와요 · ${esc(k.f)}</div><code>${esc(k.ex)}</code><p>${esc(k.d)}</p>
+ <a class="btn" href="../#exam" onclick="gtag('event','exam_link_click',{from:'lesson_${id}'})">계산작업 모의시험 풀어 보기 · 15분 무료 →</a></div>`}
+
 const trackOf=id=>TRACKS.find(t=>t.ids.includes(id));
 
 const CARDS=[
@@ -561,16 +647,85 @@ const CARDS=[
 
 /* ---------- 저장 ---------- */
 const KEY='kan-excel-v1';
-const def=()=>({done:{},pos:{},pts:0,day:'',dayPts:0,streak:0,last:'',right:0,tries:0});
+const def=()=>({done:{},pos:{},pts:0,day:'',dayPts:0,streak:0,last:'',right:0,tries:0,daily:{d:'',ok:false,streak:0,last:''},wrong:{},wk:{id:'',pts:0},wks:[],nick:''});
 let st;try{st=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){st=def()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}Cloud.queue()};
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dstr(new Date());
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
 const streak=()=>st.last===today()||st.last===yday()?st.streak:0;
-function award(p){const t=today();if(st.day!==t){st.day=t;st.dayPts=0}st.pts+=p;st.dayPts+=p;
+const dstreak=()=>st.daily.last===today()||st.daily.last===yday()?st.daily.streak:0;
+const weekId=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dstr(d)};
+function wkAdd(p){const w=weekId();if(st.wk.id!==w)st.wk={id:w,pts:0};st.wk.pts+=p;if(!st.wks.includes(w))st.wks.push(w);if(st.wks.length>60)st.wks=st.wks.slice(-60)}
+function award(p){const t=today();if(st.day!==t){st.day=t;st.dayPts=0}st.pts+=p;st.dayPts+=p;wkAdd(p);
  if(st.last!==t){st.streak=st.last===yday()?st.streak+1:1;st.last=t}save();chip()}
-function chip(){$('#pts').innerHTML=`<b>${st.pts}</b>점 · 연속 <b>${streak()}</b>일`}
+
+/* ---------- 오늘의 문제 ---------- */
+const DPOOL=ORDER.filter(id=>id!=='proj').flatMap(id=>LES[id].q.map((q,i)=>({id,i,q}))).filter(x=>!x.q.k&&!x.q.pre);
+function hashStr(t){let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const dailyOf=d=>DPOOL[hashStr('cm-daily-'+d)%DPOOL.length];
+const dailyDone=()=>st.daily.d===today()&&st.daily.ok;
+const fmtDay=d=>{const[,m,dd]=d.split('-');return +m+'월 '+(+dd)+'일'};
+/* ---------- 오답 복습 ---------- */
+const wkey=x=>x.id+':'+x.i;
+function addWrong(x){if(!x)return;const k=wkey(x),w=st.wrong[k];st.wrong[k]={n:(w?w.n:0)+1,at:today()};save()}
+const wrongList=()=>Object.keys(st.wrong).map(k=>{const[id,i]=k.split(':');return{id,i:+i,k,at:st.wrong[k].at}}).filter(x=>LES[x.id]&&LES[x.id].q[x.i]).sort((a,b)=>a.at<b.at?-1:1);
+
+/* ---------- 계정·동기화 (Firebase) ----------
+   FB_CONFIG에 Firebase 웹 앱 설정을 넣으면 로그인·동기화·순위표가 켜집니다. 비워 두면 기능이 숨겨집니다. */
+const FB_CONFIG=null;
+const FBV='10.12.2';
+async function fbApi(){
+ const b=`https://www.gstatic.com/firebasejs/${FBV}/`;
+ const [{initializeApp},A,F]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
+ const fapp=initializeApp(FB_CONFIG),auth=A.getAuth(fapp),db=F.getFirestore(fapp);auth.languageCode='ko';
+ const sc=(w,u)=>F.doc(db,'boards',w,'scores',u);
+ return{
+  onUser:cb=>A.onAuthStateChanged(auth,u=>cb(u&&{uid:u.uid,email:u.email||'',verified:u.emailVerified,google:u.providerData.some(p=>p.providerId==='google.com')})),
+  google:()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()),
+  emailIn:(e,pw)=>A.signInWithEmailAndPassword(auth,e,pw),
+  emailUp:async(e,pw)=>{const c=await A.createUserWithEmailAndPassword(auth,e,pw);try{await A.sendEmailVerification(c.user)}catch(_){}return c},
+  reset:e=>A.sendPasswordResetEmail(auth,e),
+  out:()=>A.signOut(auth),
+  load:async u=>{const d=await F.getDoc(F.doc(db,'users',u));return d.exists()?d.data():null},
+  save:(u,data)=>F.setDoc(F.doc(db,'users',u),data),
+  post:(w,u,row)=>F.setDoc(sc(w,u),row),
+  board:async w=>(await F.getDocs(F.query(F.collection(db,'boards',w,'scores'),F.orderBy('pts','desc'),F.limit(20)))).docs.map(d=>({uid:d.id,...d.data()})),
+  del:async(u,wks)=>{for(const w of wks)await F.deleteDoc(sc(w,u)).catch(()=>{});await F.deleteDoc(F.doc(db,'users',u));await A.deleteUser(auth.currentUser)}
+ }}
+function mergeSt(a,b){
+ const m=Object.assign(def(),b),max=(x,y)=>Math.max(x||0,y||0);
+ for(const k of['pts','right','tries'])m[k]=max(a[k],b[k]);
+ m.done={...b.done,...a.done};m.pos={};for(const k of new Set([...Object.keys(a.pos||{}),...Object.keys(b.pos||{})]))m.pos[k]=max((a.pos||{})[k],(b.pos||{})[k]);
+ const L=(a.last||'')>=(b.last||'')?a:b;Object.assign(m,{last:L.last,streak:L.streak,day:L.day,dayPts:L.dayPts});
+ const da=a.daily||{},db=b.daily||{};m.daily=(da.d||'')>(db.d||'')?{...da}:(db.d||'')>(da.d||'')?{...db}:{d:da.d||'',ok:!!(da.ok||db.ok),streak:max(da.streak,db.streak),last:(da.last||'')>(db.last||'')?da.last:db.last||''};
+ const wa=a.wk||{},wb=b.wk||{};m.wk=wa.id===wb.id?{id:wa.id||'',pts:max(wa.pts,wb.pts)}:((wa.id||'')>(wb.id||'')?{...wa}:{...wb});
+ m.wks=[...new Set([...(a.wks||[]),...(b.wks||[])])].sort().slice(-60);
+ m.wrong={...(b.wrong||{}),...(a.wrong||{})};m.nick=b.nick||a.nick||'';
+ return m}
+const Cloud={on:false,user:null,api:null,t:null,state:'',
+ async init(){
+  try{if(window.__CLOUD)this.api=window.__CLOUD;else if(FB_CONFIG)this.api=await fbApi();else return}catch(e){console.warn('cloud init',e);return}
+  this.on=true;$('#acct').hidden=false;$('#navBoard').hidden=false;this.paint();
+  this.api.onUser(u=>this.onUser(u))},
+ async onUser(u){
+  this.user=u;
+  if(u){this.state='불러오는 중…';this.paint();
+   try{const c=await this.api.load(u.uid);if(c&&c.data){st=mergeSt(st,JSON.parse(c.data))}if(!st.nick)st.nick='학습자'+u.uid.slice(0,4);
+    try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}await this.push();gtag('event','login',{method:u.google?'google':'email'})}
+   catch(e){console.warn(e);this.state='동기화 실패'}}
+  this.paint();if(!P)route()},
+ queue(){if(!this.user)return;clearTimeout(this.t);this.state='저장 대기';this.t=setTimeout(()=>this.push(),1500)},
+ async push(){if(!this.user)return;const u=this.user.uid;
+  try{await this.api.save(u,{data:JSON.stringify(st),nick:st.nick,upd:Date.now()});
+   if(st.nick&&st.wk.id===weekId()&&st.wk.pts>0)await this.api.post(st.wk.id,u,{nick:st.nick,pts:st.wk.pts,streak:streak(),upd:Date.now()});
+   this.state='저장됨'}catch(e){console.warn(e);this.state='저장 실패 · 다시 시도합니다';clearTimeout(this.t);this.t=setTimeout(()=>this.push(),15000)}
+  const n=$('#syncState');if(n)n.textContent=this.state},
+ paint(){const a=$('#acct');if(!a)return;a.classList.toggle('in',!!this.user);a.textContent=this.user?(st.nick||'내 계정'):'로그인'},
+ async out(){clearTimeout(this.t);await this.push();await this.api.out();st=def();save();location.hash='#home';chip()}
+};
+const authErr=e=>({'auth/invalid-email':'이메일 형식을 확인해 주세요.','auth/missing-password':'비밀번호를 입력해 주세요.','auth/weak-password':'비밀번호는 6자 이상이어야 해요.','auth/email-already-in-use':'이미 가입된 이메일이에요. 로그인해 주세요.','auth/invalid-credential':'이메일 또는 비밀번호가 맞지 않아요.','auth/wrong-password':'이메일 또는 비밀번호가 맞지 않아요.','auth/user-not-found':'가입되지 않은 이메일이에요.','auth/too-many-requests':'시도가 너무 많아요. 잠시 후 다시 해 주세요.','auth/popup-closed-by-user':'로그인 창이 닫혔어요.','auth/popup-blocked':'팝업이 차단됐어요. 브라우저에서 팝업을 허용해 주세요.','auth/requires-recent-login':'보안을 위해 다시 로그인한 뒤 탈퇴해 주세요.','auth/network-request-failed':'네트워크 연결을 확인해 주세요.'}[e&&e.code]||'문제가 생겼어요. 잠시 후 다시 시도해 주세요.');
+function chip(){$('#pts').innerHTML=`<b>${st.pts}</b>점 · 연속 <b>${streak()}</b>일`;$('#navDaily').classList.toggle('dot-new',!dailyDone());Cloud.paint()}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nextId=()=>ORDER.find(id=>!st.done[id])||ORDER[0];
@@ -705,12 +860,15 @@ class Grid{
 const app=$('#app');let P=null;
 function route(){
  const h=location.hash.slice(1)||'home';P=null;window.scrollTo(0,0);
- const v=h.startsWith('lesson-')?'learn':h;
+ const v=h.startsWith('lesson-')||h==='review'?'learn':h;
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
  document.body.dataset.view=h.split('-')[0];
- if(h==='learn')renderDash();else if(h==='cards')renderCards();else if(h.startsWith('lesson-')&&LES[h.slice(7)])renderLesson(h.slice(7));else renderHome();
+ if(h==='learn')renderDash();else if(h==='cards')renderCards();else if(h==='daily')renderDaily();else if(h==='review')renderReview();else if(h==='account')renderAccount();else if(h==='board')renderBoard();else if(h.startsWith('lesson-')&&LES[h.slice(7)])renderLesson(h.slice(7));else renderHome();
  chip()
 }
+function dailyCard(){const x=dailyOf(today()),ok=dailyDone();
+ return `<a class="daily${ok?' ok':''}" href="#daily"><span class="dd">${ok?'완료':'오늘의 문제'}</span><strong>${fmtDay(today())} · ${esc(LES[x.id].n)}</strong><em>${ok?`오늘 문제를 풀었어요. 연속 ${dstreak()}일째 — 내일 새 문제가 열립니다.`:'매일 한 문제, 1분이면 충분해요. 처음 맞히면 +20점.'}</em><b>${ok?'다시 보기':'풀러 가기 →'}</b></a>`}
+function reviewRow(){const n=wrongList().length;return n?`<div class="revrow"><span>틀렸던 문제 <b>${n}개</b>가 복습을 기다리고 있어요.</span><a class="btn ghost" href="#review">틀린 문제 복습</a></div>`:''}
 function renderHome(){
  const started=Object.keys(st.pos).length||Object.keys(st.done).length;
  app.innerHTML=`
@@ -719,6 +877,7 @@ function renderHome(){
   <p class="lead">짧은 설명을 읽고, 진짜 수식을 입력하고, 그 자리에서 채점받습니다. 영상 대신 손으로 배우는 무료 엑셀 연습장 — 설치도 가입도 필요 없어요.</p>
   <div class="ctas"><a class="btn big" href="#lesson-${nextId()}">${started?'이어서 학습하기':'첫 레슨 시작하기'}</a><a class="btn ghost big" href="#learn">커리큘럼 보기</a></div>
  </div></section>
+ <section class="band" style="padding-bottom:0"><div class="wrap">${dailyCard()}${reviewRow()}</div></section>
  <section class="band demo"><div class="wrap demo-grid">
   <div><h2>지금 바로 한 문제</h2><p>표의 <b>B6</b> 칸을 클릭하고 <code>=SUM(B2:B5)</code>를 입력한 뒤 <kbd>Enter</kbd>를 누르세요.</p><p class="demo-fb" id="demoFb">입력하는 내용은 위쪽 수식 입력줄에도 함께 보입니다.</p></div>
   <div id="demoGrid"></div>
@@ -731,7 +890,7 @@ function renderHome(){
  <section class="band curr"><div class="wrap"><h2>커리큘럼</h2><p class="muted">${ORDER.length}개 레슨 · ${ORDER.reduce((s,id)=>s+LES[id].q.length,0)}문제</p><div class="tl">
   ${TRACKS.map(t=>`<a href="#lesson-${t.ids.find(id=>!st.done[id])||t.ids[0]}"><h3>${t.n}</h3><small>${t.d}</small><small>${t.ids.map(id=>LES[id].n).join(' · ')}</small></a>`).join('')}
  </div></div></section>
- <section class="band cta"><div class="wrap"><h2>오늘 5분, 레슨 하나부터</h2><p>진도는 이 브라우저에 자동 저장됩니다.</p><a class="btn big" href="#lesson-${nextId()}">${LES[nextId()].n} 시작 →</a></div></section>`;
+ <section class="band cta"><div class="wrap"><h2>오늘 5분, 레슨 하나부터</h2><p>${Cloud.on?(Cloud.user?'진도는 계정에 자동 저장되어 다른 기기에서도 이어집니다.':'진도는 이 브라우저에 저장됩니다. 로그인하면 다른 기기에서도 이어 할 수 있어요.'):'진도는 이 브라우저에 자동 저장됩니다.'}</p><a class="btn big" href="#lesson-${nextId()}">${LES[nextId()].n} 시작 →</a></div></section>`;
  const fb=$('#demoFb');
  const g=new Grid($('#demoGrid'),{cells:T([['지출','금액'],['식비',412000],['교통',86500],['통신',59000],['구독',27900],['합계','']]),cols:5,rows:7,target:'B6',select:'B6',fmt:{B2:'comma',B3:'comma',B4:'comma',B5:'comma',B6:'comma'},
   onCommit:r=>{if(r!=='B6')return;const raw=g.cells.B6,v=g.book.val('B6');
@@ -747,12 +906,30 @@ function renderLesson(id){
   <nav class="crumb"><a href="#learn">학습</a> › ${trackOf(id).n} › ${L.n}</nav>
   <div class="phead"><h1>${L.n}</h1><span class="count" id="cnt"></span></div>
   <div class="bar"><i id="barI"></i></div><div id="stage"></div></main></div><div class="fb" id="fb"></div>`;
- P={id,L,i,earned:0,right:0};showQ()
+ P={mode:'lesson',id,L,i,earned:0,right:0};showQ()
 }
+function renderSet(mode,title,crumb,items){
+ app.innerHTML=`<div class="player"><aside class="side">${sideHtml(null)}</aside><main class="pmain">
+  <nav class="crumb">${crumb}</nav>
+  <div class="phead"><h1>${title}</h1><span class="count" id="cnt"></span></div>
+  <div class="bar"><i id="barI"></i></div><div id="stage"></div></main></div><div class="fb" id="fb"></div>`;
+ P={mode,id:mode,L:{n:title,q:items.map(x=>LES[x.id].q[x.i])},src:items,i:0,earned:0,right:0};showQ()
+}
+function renderDaily(){
+ const x=dailyOf(today());
+ renderSet('daily','오늘의 문제',`<a href="#home">홈</a> › ${fmtDay(today())} · ${esc(LES[x.id].n)}`,[x]);
+ if(dailyDone()){P.replay=true;$('#stage').insertAdjacentHTML('afterbegin','<p class="muted" style="margin:0 0 10px">오늘 문제는 이미 맞혔어요. 다시 풀어도 점수는 더해지지 않습니다.</p>')}
+}
+function renderReview(){
+ const items=wrongList().slice(0,10);
+ if(!items.length){app.innerHTML=`<section class="band"><div class="wrap"><h1>틀린 문제 복습</h1><p class="lead">복습할 문제가 없어요. 레슨이나 오늘의 문제에서 틀린 문제가 여기에 모입니다.</p><div class="ctas"><a class="btn big" href="#daily">오늘의 문제</a><a class="btn ghost big" href="#learn">학습 대시보드</a></div></div></section>`;P=null;return}
+ renderSet('review','틀린 문제 복습',`<a href="#learn">학습</a> › 복습 ${items.length}문제`,items)
+}
+const curSrc=()=>P.mode==='lesson'?{id:P.id,i:P.i}:P.src[P.i];
 function setBar(n){const len=P.L.q.length;$('#barI').style.width=(n/len*100)+'%';$('#cnt').textContent=Math.min(P.i+1,len)+' / '+len}
 function showQ(){
  const q=P.L.q[P.i];Object.assign(P,{q,tries:0,state:'idle'});setBar(P.i);
- $('#stage').innerHTML=`<div class="prompt">${q.t}</div><div id="gh"></div>`;
+ $('#stage').innerHTML=`${P.mode!=='lesson'?`<p class="muted" style="margin:0 0 8px;font-size:14px">출처: ${esc(LES[curSrc().id].n)}</p>`:''}<div class="prompt">${q.t}</div><div id="gh"></div>`;
  const cells=T(q.d),w=Math.max(...q.d.map(r=>r.length));
  const g=new Grid($('#gh'),{cells,cols:Math.max(6,w+1),rows:Math.max(7,q.d.length+2),fmt:q.fmt||{},target:q.k?null:q.at,select:q.sel||q.at,locked:!!q.k,
   onCommit:r=>{if(!q.k&&r===q.at&&(P.state==='idle'||P.state==='wrong'))check()},onKey:q.k?keyQ:null});
@@ -763,7 +940,7 @@ function showQ(){
 const fb=(cls,html)=>{const f=$('#fb');f.className='fb '+cls;f.innerHTML=`<div class="fbin">${html}</div>`};
 function fbIdle(){const q=P.q;fb('',`<button class="btn ghost" data-act="skip">건너뛰기</button><span class="fbmsg">${q.k?'표를 클릭한 뒤 단축키를 눌러 보세요.':`<b>${q.at}</b>에 수식을 입력하고 <kbd>Enter</kbd>`}</span>${q.k?'':'<button class="btn" data-act="check">정답 확인</button>'}`)}
 function fbWrong(msg){const q=P.q;fb('bad',`<span class="fbmsg"><strong>아직이에요</strong>${msg}${P.tries>=1?`<span class="hint">힌트: ${esc(q.h)}</span>`:''}</span>${P.tries>=2?'<button class="btn ghost" data-act="reveal">정답 보기</button>':''}<button class="btn" data-act="retry">다시 입력</button>`)}
-function fbRight(p){fb('good',`<span class="fbmsg"><strong>정답입니다</strong>+${p}점<span class="hint"><kbd>Enter</kbd>를 눌러도 넘어갑니다.</span></span><button class="btn" data-act="next">계속 →</button>`)}
+function fbRight(p){fb('good',`<span class="fbmsg"><strong>정답입니다</strong>${p?'+'+p+'점':'(점수 없음)'}<span class="hint"><kbd>Enter</kbd>를 눌러도 넘어갑니다.</span></span><button class="btn" data-act="next">계속 →</button>`)}
 const REF=/\$?[A-Z]{1,3}\$?\d+/;
 function check(){
  const q=P.q,g=P.g;
@@ -779,52 +956,116 @@ function check(){
   if(!msg&&REF.test(q.a.replace(/"[^"]*"/g,''))&&!REF.test(u.replace(/"[^"]*"/g,'')))msg='숫자를 직접 쓰지 말고 셀 참조(예: B2)를 사용하세요.';
   if(!msg){const v=g.book.val(q.at);if(!same(v,P.exp))msg=`결과가 달라요. 지금 결과: <b>${esc(fmtVal(v,(q.fmt||{})[q.at])||'(빈 값)')}</b>`}}
  P.tries++;st.tries++;save();
- if(msg){P.state='wrong';fbWrong(msg)}else ok()
+ if(msg){P.state='wrong';if(P.tries===1)addWrong(curSrc());fbWrong(msg)}else ok()
 }
 function keyQ(combo){
  if(P.state!=='idle'&&P.state!=='wrong')return;
  if(combo===P.q.k){P.tries++;st.tries++;ok();return}
  if(['up','down','left','right','enter','tab','shift+tab','shift+enter','escape'].includes(combo))return;
- P.tries++;st.tries++;save();P.state='wrong';fbWrong(`<kbd>${esc(pretty(combo))}</kbd>을(를) 눌렀어요.`)
+ P.tries++;st.tries++;if(P.tries===1)addWrong(curSrc());save();P.state='wrong';fbWrong(`<kbd>${esc(pretty(combo))}</kbd>을(를) 눌렀어요.`)
 }
 function ok(){
- const p=P.tries<=1?10:5;award(p);st.right++;P.earned+=p;P.right++;P.state='correct';P.g.locked=true;
- st.pos[P.id]=P.i+1;save();setBar(P.i+1);fbRight(p);$('.side').innerHTML=sideHtml(P.id)
+ let p=P.tries<=1?10:5;
+ if(P.mode==='daily'){if(dailyDone()||P.replay)p=0;else{p=P.tries<=1?20:10;const t=today();st.daily.streak=st.daily.last===yday()?st.daily.streak+1:(st.daily.last===t?st.daily.streak:1);Object.assign(st.daily,{d:t,ok:true,last:t});gtag('event','daily_solve',{tries:P.tries})}}
+ if(P.mode==='review'){p=P.tries<=1?5:3;delete st.wrong[wkey(curSrc())]}
+ if(p)award(p);st.right++;P.earned+=p;P.right++;P.state='correct';P.g.locked=true;
+ if(P.mode==='lesson')st.pos[P.id]=P.i+1;save();setBar(P.i+1);fbRight(p);$('.side').innerHTML=sideHtml(P.mode==='lesson'?P.id:null)
 }
 function advance(){
- if(P.i+1>=P.L.q.length){st.done[P.id]=today();st.pos[P.id]=P.L.q.length;save();complete()}else{P.i++;showQ()}
+ if(P.i+1>=P.L.q.length){if(P.mode==='lesson'){st.done[P.id]=today();st.pos[P.id]=P.L.q.length;save()}complete()}else{P.i++;showQ()}
 }
 function reveal(){
- const q=P.q;P.state='reveal';P.g.locked=true;
+ const q=P.q;P.state='reveal';P.g.locked=true;addWrong(curSrc());if(P.mode==='daily'&&!dailyDone()&&st.daily.d!==today()){st.daily.d=today();st.daily.ok=false;save()}
  if(!q.k)P.g.set(q.at,q.a);
  fb('bad',`<span class="fbmsg"><strong>정답</strong>${q.k?`<kbd>${esc(pretty(q.k))}</kbd>`:`<code>${esc(q.a)}</code>`}<span class="hint">이 문제는 점수 없이 넘어갑니다.</span></span><button class="btn" data-act="next">계속 →</button>`)
 }
+function completeSet(){
+ const n=P.L.q.length;$('#cnt').textContent=n+' / '+n;let html;
+ if(P.mode==='daily'){const ok=dailyDone();
+  html=`<p class="muted">오늘의 문제 · ${fmtDay(today())}</p><div class="big">${ok?(P.earned?'+'+P.earned+'점':'완료'):'내일 다시'}</div>
+  <p>${ok?`연속 <b>${dstreak()}일</b>째 풀었어요. 내일 새 문제가 열립니다.`:'정답을 확인했어요. 이 문제는 복습 목록에 넣어 두었습니다.'}</p>
+  <div class="ctas"><a class="btn big" href="#lesson-${nextId()}">레슨 이어서 하기 →</a>${wrongList().length?'<a class="btn ghost big" href="#review">틀린 문제 복습</a>':''}${Cloud.on?'<a class="btn ghost big" href="#board">이번 주 순위</a>':''}</div>${khHtml(P.src[0].id)}`}
+ else{const left=wrongList().length;
+  html=`<p class="muted">복습 완료</p><div class="big">+${P.earned}점</div><p>${n}문제 중 ${P.right}문제를 맞혔어요. ${left?`남은 복습 ${left}문제.`:'복습 목록을 모두 비웠어요.'}</p>
+  <div class="ctas">${left?'<a class="btn big" href="#review" data-act="rev">남은 문제 복습 →</a>':''}<a class="btn ghost big" href="#learn">대시보드</a></div>`}
+ $('#stage').innerHTML=`<div class="done-card">${html}</div>`;P.state='done'
+}
 function complete(){
- const L=P.L,n=ORDER[ORDER.indexOf(P.id)+1];$('#fb').className='fb';$('#fb').innerHTML='';
+ $('#fb').className='fb';$('#fb').innerHTML='';
+ if(P.mode!=='lesson'){completeSet();return}
+ const L=P.L,n=ORDER[ORDER.indexOf(P.id)+1];
  $('#cnt').textContent=L.q.length+' / '+L.q.length;
  $('#stage').innerHTML=`<div class="done-card"><p class="muted">레슨 완료</p><div class="big">+${P.earned}점</div><p>${L.q.length}문제 중 ${P.right}문제를 맞혔어요. ${P.right===L.q.length?'완벽합니다.':'틀린 문제는 다시 풀어 보면 오래 기억됩니다.'}</p>
-  <div class="ctas">${n?`<a class="btn big" href="#lesson-${n}">다음: ${LES[n].n} →</a>`:''}<button class="btn ghost big" data-act="again">다시 풀기</button><a class="btn ghost big" href="#learn">대시보드</a></div></div>`;
+  <div class="ctas">${n?`<a class="btn big" href="#lesson-${n}">다음: ${LES[n].n} →</a>`:''}<button class="btn ghost big" data-act="again">다시 풀기</button><a class="btn ghost big" href="#learn">대시보드</a></div>${khHtml(P.id)}${wrongList().length?`<p class="muted" style="margin-top:18px">틀린 문제는 <a href="#review">복습 목록</a>에 모아 두었어요.</p>`:''}</div>`;
  $('.side').innerHTML=sideHtml(P.id);P.state='done'
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||!P)return;const a=b.dataset.act;
  if(a==='check')check();else if(a==='next')advance();else if(a==='reveal')reveal();
- else if(a==='retry'){P.g.focus()}
- else if(a==='skip'){st.pos[P.id]=P.i+1;save();advance()}
- else if(a==='again'){st.pos[P.id]=0;save();renderLesson(P.id)}
+ else if(a==='retry'){if(!P.q.k){P.g.sel=parseRef(P.q.at);P.g.paint();P.g.reveal()}P.g.focus()}
+ else if(a==='skip'){addWrong(curSrc());if(P.mode==='lesson'){st.pos[P.id]=P.i+1;save()}advance()}
+ else if(a==='rev'){e.preventDefault();renderReview()}
+ else if(a==='again'){if(P.mode==='lesson'){st.pos[P.id]=0;save();renderLesson(P.id)}}
 });
 addEventListener('keydown',e=>{
  if(P&&(P.state==='correct'||P.state==='reveal')&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();advance()}
 },true);
+
+function renderAccount(){
+ if(!Cloud.on){location.hash='#home';return}
+ const u=Cloud.user;
+ if(!u){app.innerHTML=`<section class="band"><div class="wrap"><h1>로그인</h1><p class="lead">로그인하면 진도·점수가 계정에 저장되어 휴대폰과 PC에서 이어집니다. 이번 주 순위표에도 참여할 수 있어요.</p>
+  <label class="agree"><input type="checkbox" id="agr"><span>만 14세 이상이며, <a href="privacy.html" target="_blank">개인정보 처리방침</a>을 읽고 동의합니다. (처음 가입할 때 필요해요)</span></label>
+  <div class="authbox"><div><h2>구글 계정으로</h2><p class="muted">비밀번호 없이 바로 시작합니다.</p><button class="btn big gbtn" id="gIn" style="border-color:var(--line)">Google로 계속하기</button></div>
+  <div><h2>이메일로</h2><div class="form"><input type="email" id="em" placeholder="이메일" autocomplete="email"><input type="password" id="pw" placeholder="비밀번호 (6자 이상)" autocomplete="current-password">
+  <div class="ctas" style="margin:0"><button class="btn" id="eIn">로그인</button><button class="btn ghost" id="eUp">회원가입</button></div>
+  <button class="linkbtn" id="eRs" style="justify-self:start">비밀번호를 잊으셨나요?</button></div></div></div>
+  <p class="msg" id="amsg"></p><p class="syncnote">로그인 전에 이 브라우저에서 푼 기록은 로그인할 때 계정 기록과 합쳐집니다.</p></div></section>`;
+  const m=(t,err)=>{const n=$('#amsg');n.textContent=t;n.className='msg'+(err?' err':'')};
+  const need=()=>{if($('#agr').checked)return true;m('먼저 위의 동의 항목을 체크해 주세요.',true);return false};
+  const run=async(f,okMsg)=>{try{m('처리 중…');await f();if(okMsg)m(okMsg)}catch(e){m(authErr(e),true)}};
+  $('#gIn').onclick=()=>need()&&run(()=>Cloud.api.google());
+  $('#eIn').onclick=()=>run(()=>Cloud.api.emailIn($('#em').value.trim(),$('#pw').value));
+  $('#eUp').onclick=()=>need()&&run(()=>Cloud.api.emailUp($('#em').value.trim(),$('#pw').value),'가입했어요. 인증 메일을 보냈으니 확인해 주세요.');
+  $('#eRs').onclick=()=>{const e=$('#em').value.trim();if(!e){m('이메일을 먼저 입력해 주세요.',true);return}run(()=>Cloud.api.reset(e),'비밀번호 재설정 메일을 보냈어요.')};
+  return}
+ app.innerHTML=`<section class="band"><div class="wrap"><h1>내 계정</h1>
+  <p class="lead">${esc(u.email||'구글 계정')}${u.email&&!u.google&&!u.verified?' · 이메일 인증 전':''}</p>
+  <p class="syncnote">동기화 상태: <span id="syncState">${esc(Cloud.state||'저장됨')}</span></p>
+  <h2 style="margin-top:26px">닉네임</h2><p class="muted">순위표에 보이는 이름이에요. 실명이나 이메일은 쓰지 마세요. (2~12자)</p>
+  <div class="form" style="grid-template-columns:minmax(0,1fr) auto"><input type="text" id="nk" maxlength="12" value="${esc(st.nick)}"><button class="btn" id="nkS">저장</button></div><p class="msg" id="nmsg"></p>
+  <div class="ctas" style="margin-top:22px"><a class="btn ghost" href="#board">이번 주 순위</a><button class="btn ghost" id="lo">로그아웃</button></div>
+  <h2 style="margin-top:40px">회원 탈퇴</h2><p class="muted">계정과 저장된 진도, 순위 기록이 모두 즉시 삭제되며 되돌릴 수 없어요.</p><div class="ctas" id="delBox"><button class="btn danger" id="del">회원 탈퇴</button></div><p class="msg" id="dmsg"></p></div></section>`;
+ $('#nkS').onclick=()=>{const v=$('#nk').value.trim().replace(/\s+/g,' ');const n=$('#nmsg');
+  if(v.length<2||v.length>12||/@/.test(v)){n.textContent='2~12자로, 이메일 주소가 아닌 이름으로 정해 주세요.';n.className='msg err';return}
+  st.nick=v;save();Cloud.paint();n.textContent='저장했어요.';n.className='msg'};
+ $('#lo').onclick=()=>Cloud.out();
+ $('#del').onclick=()=>{$('#delBox').innerHTML='<span>정말 탈퇴할까요? 모든 기록이 삭제됩니다.</span><button class="btn danger" id="delY">탈퇴하기</button><button class="btn ghost" id="delN">취소</button>';
+  $('#delN').onclick=renderAccount;
+  $('#delY').onclick=async()=>{const d=$('#dmsg');d.textContent='삭제 중…';clearTimeout(Cloud.t);
+   try{const uid=Cloud.user.uid;Cloud.user=null;await Cloud.api.del(uid,st.wks);st=def();try{localStorage.removeItem(KEY)}catch(e){}gtag('event','account_delete');location.hash='#home';chip();route()}
+   catch(e){Cloud.user=u;d.textContent=authErr(e);d.className='msg err'}}}
+}
+async function renderBoard(){
+ if(!Cloud.on){location.hash='#home';return}
+ const w=weekId(),mine=Cloud.user&&Cloud.user.uid;
+ app.innerHTML=`<section class="band"><div class="wrap"><h1>이번 주 순위</h1><p class="lead">${fmtDay(w)}(월)부터 이번 주에 얻은 점수 순위예요. 매주 월요일에 새로 시작합니다.</p><div id="bd"><p class="muted">불러오는 중…</p></div>
+  ${mine?'':'<p style="margin-top:18px"><a class="btn" href="#account">로그인하고 순위에 참여하기</a></p>'}
+  <p class="syncnote" style="margin-top:18px">재미로 보는 순위예요. 닉네임만 공개되고 이메일은 공개되지 않습니다.</p></div></section>`;
+ try{const rows=await Cloud.api.board(w);if(location.hash!=='#board')return;
+  $('#bd').innerHTML=rows.length?`<table class="board"><thead><tr><th>순위</th><th>닉네임</th><th class="r">이번 주 점수</th><th class="r">연속</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.uid===mine?'me':''}"><td>${i+1}</td><td>${esc(r.nick)}</td><td class="r">${r.pts}</td><td class="r">${r.streak||0}일</td></tr>`).join('')}</tbody></table>${mine&&!rows.some(r=>r.uid===mine)?`<p class="muted">내 이번 주 점수: ${st.wk.id===w?st.wk.pts:0}점 (20위 밖)</p>`:''}`:'<p class="muted">아직 이번 주 기록이 없어요. 첫 번째가 되어 보세요.</p>'}
+ catch(e){$('#bd').innerHTML='<p class="msg err">순위를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>'}
+}
 function stat(l,v){return `<div class="stat"><span>${l}</span><b>${v}</b></div>`}
 function renderDash(){
  const done=ORDER.filter(id=>st.done[id]).length,acc=st.tries?Math.round(st.right/st.tries*100)+'%':'–',n=nextId();
  app.innerHTML=`<section class="band dtop"><div class="wrap"><h1>학습 대시보드</h1>
   <div class="stats">${stat('완료한 레슨',done+' / '+ORDER.length)}${stat('총 점수',st.pts+'점')}${stat('오늘 점수',(st.day===today()?st.dayPts:0)+'점')}${stat('연속 학습',streak()+'일')}${stat('정답률',acc)}</div>
+  <div class="revrow" style="margin:0 0 18px">${dailyDone()?`<span>오늘의 문제 완료 · 연속 ${dstreak()}일</span>`:'<a class="btn" href="#daily">오늘의 문제 풀기</a>'}${wrongList().length?`<a class="btn ghost" href="#review">틀린 문제 복습 (${wrongList().length})</a>`:'<span class="muted">복습할 틀린 문제가 없어요.</span>'}</div>
   <a class="next" href="#lesson-${n}"><span>다음 추천 레슨</span><strong>${LES[n].n}</strong><em>${LES[n].f}</em><b>시작 →</b></a></div></section>
  <section class="band"><div class="wrap tracks">${TRACKS.map(t=>`<div class="track"><h2>${t.n}</h2><p>${t.d}</p>${t.ids.map(id=>{const L=LES[id],k=L.q.length,p=st.done[id]?k:Math.min(st.pos[id]||0,k);
   return `<a class="lrow" href="#lesson-${id}"><span class="ln">${L.n}</span><span class="lf">${L.f}</span><span class="lbar"><i style="width:${p/k*100}%"></i></span><span class="ls">${st.done[id]?'완료':p?p+' / '+k:k+'문제'}</span></a>`}).join('')}</div>`).join('')}</div></section>
- <section class="band" style="padding-top:0"><div class="wrap"><p class="muted">점수와 진도는 이 브라우저에만 저장됩니다. 다른 기기와는 공유되지 않아요.</p><div class="ctas" id="rs"><button class="btn ghost" id="reset">진도 초기화</button></div></div></section>`;
+ <section class="band" style="padding-top:0"><div class="wrap"><p class="muted">${Cloud.user?'점수와 진도는 계정에 저장되어 로그인한 모든 기기에서 이어집니다.':Cloud.on?'점수와 진도는 이 브라우저에 저장됩니다. <a href="#account">로그인</a>하면 다른 기기에서도 이어 할 수 있어요.':'점수와 진도는 이 브라우저에만 저장됩니다. 다른 기기와는 공유되지 않아요.'}</p><div class="ctas" id="rs"><button class="btn ghost" id="reset">진도 초기화</button></div></div></section>`;
  $('#reset').onclick=()=>{$('#rs').innerHTML='<span>모든 점수와 진도를 지울까요?</span><button class="btn" id="yes">지우기</button><button class="btn ghost" id="no">취소</button>';
   $('#yes').onclick=()=>{st=def();save();renderDash();chip()};$('#no').onclick=renderDash}
 }
@@ -855,7 +1096,10 @@ addEventListener('keydown',e=>{
  else if((e.key===' '||e.key==='Enter')&&document.activeElement.classList.contains('fc')){e.preventDefault();$('.fc').classList.toggle('flip')}
 });
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!a.dataset.act&&a.getAttribute('href')===(location.hash||'#home'))route()});
+if(window.__TEST)window.__CM={LES,dailyOf,today,weekId,mergeSt,get st(){return st}};
 route();
+Cloud.init();
 }
 </script>
 </body>
