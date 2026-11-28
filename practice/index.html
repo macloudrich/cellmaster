@@ -235,6 +235,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .msf code .h2{color:light-dark(#2c7a3f,#86d39a);background:light-dark(#d8efdc,#163522);border-radius:3px;padding:0 2px}
 .fc{max-width:760px}.fcnav{max-width:760px}
 @media(max-width:600px){.fc .face{padding:18px}.syn{font-size:16px}}
+.fc{height:auto!important;min-height:330px}
+.fc .fci{display:grid;height:auto;min-height:330px}
+.fc .face{position:relative;inset:auto;grid-area:1/1}
 </style>
 </head>
 <body>
@@ -1198,16 +1201,16 @@ function renderCards(){
   <div class="fc" tabindex="0" role="button" aria-label="카드 뒤집기"><div class="fci"><div class="face front"></div><div class="face back"></div></div></div>
   <div class="fcnav"><span id="fcn"></span><button class="btn ghost" id="cprev">← 이전</button><button class="btn ghost" id="cflip">뒤집기</button><button class="btn ghost" id="cshuf">섞기</button><button class="btn" id="cnext">다음 →</button></div></div></section>`;
  const fc=$('.fc');
- $('.chips').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;C.cat=b.dataset.cat;C.list=C.cat==='전체'?CARDS:CARDS.filter(c=>c.c===C.cat);C.i=0;renderCards()};
+ $('.chips').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;C.cat=b.dataset.cat;C.list=C.cat==='전체'?CARDS:CARDS.filter(c=>c.c===C.cat);C.i=0;const y=scrollY;renderCards();scrollTo(0,y)};
  fc.onclick=()=>fc.classList.toggle('flip');$('#cflip').onclick=()=>fc.classList.toggle('flip');
  $('#cprev').onclick=()=>step(-1);$('#cnext').onclick=()=>step(1);
  $('#cshuf').onclick=()=>{C.list=[...C.list].sort(()=>Math.random()-.5);C.i=0;draw()};
  draw()
 }
-function fitCard(){const fc=$('.fc');if(!fc)return;const b=fc.querySelector('.back'),f=fc.querySelector('.front');fc.style.height='auto';
+function fitCard(){const fc=$('.fc');if(!fc)return;const b=fc.querySelector('.back'),f=fc.querySelector('.front');
  const ms=b.querySelector('.ms');if(ms){const over=ms.scrollWidth>ms.clientWidth+2;b.querySelector('.mshint').hidden=!over;const w=b.querySelector('.msw');w.classList.toggle('more',over);
   if(!ms.dataset.on){ms.dataset.on=1;ms.addEventListener('scroll',()=>w.classList.toggle('more',ms.scrollLeft+ms.clientWidth<ms.scrollWidth-2),{passive:true})}}
- const need=Math.max(330,b.scrollHeight+8,f.scrollHeight+8);fc.style.height=need+'px'}
+ }
 addEventListener('resize',()=>{if(document.body.dataset.view==='cards')fitCard()});
 function step(d){C.i=(C.i+d+C.list.length)%C.list.length;draw()}
 function draw(){
