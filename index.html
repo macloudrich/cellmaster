@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>셀마스터 Cell Master · 컴활 2급 계산작업</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 시험장처럼 차분하고 정확하게 — 군더더기 없이 바로 풀게 한다
+   IDEA: 실기 시험지와 시트 탭이 붙은 작업 화면, 한 칸 한 칸이 점수
+   PICTURE: 첫 화면 바로 아래, 실제로 풀 수 있는 5문제 모의 시험
+   COLOUR and TYPE: 흰 바탕, 먹색 #121212, 빨강 탭 #e3120b, 슬레이트 #2e6f8e, 옅은 패널 #e3ecf0 / Source Serif 4 + Noto Serif KR, Inter + Noto Sans KR
+   LAYOUT: 좌상단 빨간 탭, 짧은 제목, 시험 패널(문제지-시트-시트 탭), 결과 뒤 사전 신청, 기능·질문 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e6ecef);--muted:light-dark(#5a6670,#9aabb5);
+--red:light-dark(#e3120b,#ff5b50);--slate:light-dark(#2e6f8e,#6db4d6);--panel:light-dark(#e3ecf0,#16252d);
+--line:light-dark(#d3dce1,#2a3b45);--cell:light-dark(#ffffff,#0c1418);--head:light-dark(#f2f5f7,#142028);
+--okbg:light-dark(#e4f0f5,#123241);--badbg:light-dark(#fdebe9,#3b1714);--sel:light-dark(#dcebf2,#1b3542)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif KR",Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
+code{font:500 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);padding:.08em .35em;border-radius:3px;color:var(--slate);overflow-wrap:anywhere}
+kbd{font:600 13px Inter,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:1px 7px;background:var(--cell);white-space:nowrap}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:6px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,"Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{border-color:var(--red);color:var(--red)}
+.btn.big{min-height:52px;padding:0 26px;font-size:16px}
+.btn:disabled{opacity:.4;cursor:default}
+.gwrap:focus-visible{outline:0}
+.btn:focus-visible,a:focus-visible,.tabs button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:60px;padding:0 max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px "Noto Serif KR",serif}
+.brand .en{font:500 13px Inter,sans-serif;color:var(--muted);margin-left:2px}
+.grid td.cp{outline:2px dashed var(--slate);outline-offset:-4px}
+.tab{width:14px;height:24px;background:var(--red);display:inline-block}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.links a{text-decoration:none;padding:8px 12px;border-radius:5px;font-weight:500;font-size:15px}
+.links a:hover{background:var(--panel)}
+.hero{padding-bottom:22px}
+.hero h1{max-width:18em}
+.lead{font-size:18px;color:var(--muted);max-width:40em;margin:0 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+.facts b{font-family:"Source Serif 4","Noto Serif KR",serif;font-size:20px;margin-right:4px}
+/* exam */
+.exam{background:var(--panel);padding-top:28px}
+.ex{background:var(--cell);border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 40px -28px rgba(0,0,0,.45);overflow:hidden}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:clamp(20px,3vw,36px)}
+.intro ul{margin:0 0 20px;padding-left:20px}.intro li{margin:4px 0}
+.rules{border-left:3px solid var(--slate);padding-left:18px;font-size:15px}
+.rules p{margin:0 0 8px}
+.exbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--head)}
+.timer{font:600 26px/1 "Source Serif 4",serif;font-variant-numeric:tabular-nums;min-width:84px}
+.timer.low{color:var(--red)}
+.exbar .sp{flex:1}
+.exbar .btn{min-height:40px;padding:0 14px}
+.paper{padding:16px 20px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.7}
+.paper .qn{font-weight:700;margin-right:6px}
+.paper .pts{color:var(--muted);font-size:14px}
+.paper ul{list-style:none;margin:6px 0 0;padding:0}
+.paper li::before{content:"▶ ";color:var(--slate);font-size:12px}
+.tabs{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--head);padding:0 6px}
+.tabs button{min-height:40px;padding:0 16px;border:0;border-top:3px solid transparent;background:transparent;color:var(--muted);font:500 14px Inter,"Noto Sans KR",sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px}
+.tabs button.on{background:var(--cell);color:var(--ink);border-top-color:var(--slate);font-weight:600}
+.tabs i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line)}.tabs i.f{background:var(--slate);border-color:var(--slate)}
+.howto{margin:0;padding:10px 16px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+.sheet{background:var(--cell)}
+.fxbar{display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--head)}
+.namebox{width:68px;flex:none;text-align:center;font:600 14px Inter,sans-serif;border-right:1px solid var(--line);padding:9px 0}
+.fxl{padding:0 10px;font:italic 600 14px Georgia,serif;color:var(--muted)}
+.fx{flex:1;border:0;background:transparent;color:var(--ink);font:16px ui-monospace,Menlo,Consolas,monospace;padding:8px 10px;outline:0}
+.fx:focus{background:var(--cell)}
+.gwrap{overflow:auto;outline:0;max-height:440px;position:relative;user-select:none}
+.grid{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.grid th{background:var(--head);color:var(--muted);font:500 12px Inter,sans-serif;border:1px solid var(--line);padding:4px 6px;position:sticky;top:0;z-index:1}
+.grid tbody th{position:sticky;left:0;width:38px;text-align:center}
+.grid th.hl{background:var(--sel);color:var(--slate)}
+.grid td{border:1px solid var(--line);height:30px;min-width:92px;max-width:230px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell}
+.grid td.n{text-align:right;font-variant-numeric:tabular-nums}.grid td.c{text-align:center}
+.grid td.hd{background:light-dark(#f4f7f9,#132027);font-weight:600}
+.grid td.tg{background:light-dark(#fff4f2,#2a1513)}
+.grid td.rs{background:var(--sel)}
+.grid td.fp{background:light-dark(#eef6fa,#17303c)}
+.grid td.s{box-shadow:inset 0 0 0 2px var(--slate)}
+.grid td.editing{padding:0;box-shadow:inset 0 0 0 2px var(--slate)}
+.cellin{width:100%;height:28px;border:0;outline:0;background:var(--cell);color:var(--ink);font:15px ui-monospace,Menlo,Consolas,monospace;padding:0 7px;user-select:text}
+.fh{position:absolute;width:9px;height:9px;background:var(--slate);border:2px solid var(--cell);cursor:crosshair;z-index:3;display:none}
+/* results */
+.res{padding:clamp(20px,3vw,36px)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+.score .big{font:600 clamp(56px,9vw,84px)/1 "Source Serif 4",serif;color:var(--slate)}
+.score .of{font:600 28px "Source Serif 4",serif;color:var(--muted)}
+.score .verdict{font-size:17px;flex-basis:100%}
+.qr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.qr .tag{font-weight:700;font-size:15px}.qr .tag.ok{color:var(--slate)}.qr .tag.no{color:var(--red)}
+.qr .tag small{display:block;font-weight:500;color:var(--muted)}
+.qr p{margin:2px 0}.qr .why{color:var(--muted);font-size:15px}
+.cta{margin-top:26px;background:var(--slate);color:#fff;border-radius:8px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.cta h3{color:#fff;font-size:clamp(22px,2.6vw,28px)}
+.cta ul{margin:8px 0 0;padding-left:20px}
+.cta .btn{background:#fff;color:#10191e;border-color:#fff}.cta .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.cta .acts{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.cta small{opacity:.85}
+.note{display:none;background:#fff;color:#10191e;border-radius:6px;padding:10px 12px;font-size:14px}
+/* sections */
+.feat .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:16px}
+.feat .cols div{padding:18px 18px 4px 0;border-right:1px solid var(--line)}.feat .cols div+div{padding-left:18px}.feat .cols div:last-child{border-right:0}
+.feat p{color:var(--muted);margin:0}
+.price{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.price div{border:1px solid var(--line);border-top:3px solid var(--slate);border-radius:6px;padding:14px 20px;min-width:200px}
+.price b{display:block;font:600 26px "Source Serif 4","Noto Serif KR",serif}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin:8px 0 0;color:var(--muted);max-width:52em}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.mob{display:none}
+@media(max-width:900px){.intro,.cta{grid-template-columns:minmax(0,1fr)}.feat .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.feat .cols div:nth-child(2){border-right:0}.feat .cols div:nth-child(3){padding-left:0}}
+@media(max-width:600px){.links a{padding:8px 8px;font-size:14px}.feat .cols{grid-template-columns:minmax(0,1fr)}.feat .cols div,.feat .cols div+div{border-right:0;border-bottom:1px solid var(--line);padding:14px 0}.qr{grid-template-columns:minmax(0,1fr)}.mob{display:block;background:var(--badbg);padding:8px 12px;font-size:14px}.exbar .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#top"><span class="tab"></span>셀마스터<small class="en">Cell Master</small></a>
+ <nav class="links"><a href="#exam">맛보기 시험</a><a href="#pro">정식 버전</a><a href="#faq">자주 묻는 질문</a></nav>
+</div></header>
+<main id="top">
+<section class="band hero"><div class="wrap">
+ <h1>컴활 2급 실기 계산작업 40점, 함수만 무한 연습</h1>
+ <p class="lead">실기 시험 형식 그대로 함수 문제를 풀고, 그 자리에서 8점 단위로 채점받으세요. 범위 채우기, $ 고정, 데이터베이스 함수까지 브라우저에서 바로 연습합니다.</p>
+ <div class="facts"><span><b>5</b>문제</span><span><b>8</b>점씩 40점</span><span><b>15</b>분 제한</span><span>회원가입 없이 무료</span></div>
+</div></section>
+<section class="band exam" id="exam"><div class="wrap"><div class="ex" id="ex"></div></div></section>
+<section class="band feat" id="pro"><div class="wrap">
+ <h2>정식 버전에서 달라지는 것</h2>
+ <p class="muted">맛보기는 5문제 고정 유형입니다. 정식 버전은 다음 기능을 준비하고 있어요.</p>
+ <div class="cols">
+  <div><h3>유형별 무한 문제</h3><p>계산작업 출제 유형을 틀로 만들고 데이터를 매번 새로 바꿔, 같은 문제를 외우지 않고 원리로 풀게 합니다.</p></div>
+  <div><h3>오답 노트</h3><p>틀린 유형만 모아 비슷한 새 문제로 다시 냅니다. 맞힐 때까지 반복해요.</p></div>
+  <div><h3>실전 모의 계산작업</h3><p>함수 5문제를 시험 시간 배분에 맞춰 연속으로 풀고, 회차별 점수 변화를 기록합니다.</p></div>
+  <div><h3>함수별 약점 분석</h3><p>DSUM, VLOOKUP, $ 고정처럼 어디서 점수를 잃는지 함수 단위로 보여 줍니다.</p></div>
+ </div>
+ <div class="price"><div><span class="muted">30일 이용권(예정)</span><b>9,900원</b></div><div><span class="muted">60일 이용권(예정)</span><b>14,900원</b></div></div>
+ <p class="muted" style="font-size:14px;margin-top:10px">가격은 출시 전 조정될 수 있습니다. 사전 신청자에게는 출시 소식과 얼리버드 혜택을 가장 먼저 보내 드려요.</p>
+ <p><a class="btn big" href="#exam" id="ctaTop">먼저 맛보기 풀어 보기</a></p>
+</div></section>
+<section class="band faq" id="faq"><div class="wrap">
+ <h2>자주 묻는 질문</h2>
+ <details><summary>공식 시험 기관에서 만든 서비스인가요?</summary><p>아닙니다. 셀마스터(Cell Master)는 개인이 운영하는 학습 서비스로, 대한상공회의소나 Microsoft와 관련이 없습니다.</p></details>
+ <details><summary>기출문제인가요?</summary><p>아닙니다. 공개된 출제 유형을 참고해 모든 문제와 데이터를 새로 만들었습니다. 실제 시험 문제와 같지 않습니다.</p></details>
+ <details><summary>실제 엑셀과 똑같이 계산되나요?</summary><p>엑셀 수식 문법을 그대로 쓰며, 계산작업에 자주 나오는 함수를 지원합니다. 다만 엑셀 자체가 아니라서 일부 함수나 서식은 지원하지 않습니다.</p></details>
+ <details><summary>왜 제한 시간이 15분인가요?</summary><p>실제 실기는 40분 동안 네 가지 작업을 모두 풀어야 합니다. 그중 계산작업에 쓸 수 있는 시간을 15분 정도로 가정했습니다. 공식 기준은 아닙니다.</p></details>
+ <details><summary>휴대폰에서도 되나요?</summary><p>동작은 하지만 실기 시험이 PC에서 진행되므로 PC 키보드와 마우스로 연습하는 것을 권합니다.</p></details>
+ <details><summary>개인정보를 수집하나요?</summary><p>맛보기 시험은 아무것도 수집하지 않으며 풀이 내용은 이 브라우저 밖으로 나가지 않습니다. 사전 신청 시에만 신청 폼에서 출시 안내용 이메일을 받습니다.</p></details>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+ <span>셀마스터 Cell Master — 컴활 2급 실기 계산작업 연습</span>
+ <span>대한상공회의소·Microsoft와 무관한 개인 학습 서비스 · Microsoft Excel은 Microsoft의 상표입니다</span>
+</div></footer>
+<script>
+{
+/*ENGINE*/
+class XErr{constructor(c){this.code=c}}
+const E=c=>{throw new XErr(c)};
+const colNum=s=>{let n=0;for(const ch of s.toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n};
+const colName=n=>{let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+const parseRef=s=>{const m=/^\$?([A-Za-z]+)\$?(\d+)$/.exec(s);return{c:colNum(m[1]),r:+m[2]}};
+const refOf=(c,r)=>colName(c)+r;
+class Rng{constructor(rows){this.rows=rows}get h(){return this.rows.length}get w(){return this.rows[0].length}flat(){return this.rows.flat()}}
+function tokenize(src){
+ const t=[];let i=0;
+ const R={ws:/^\s+/,str:/^"((?:[^"]|"")*)"/,num:/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i,ref:/^\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?/,name:/^[A-Za-z_][A-Za-z0-9_.]*/,op:/^(<=|>=|<>|[-+*\/^&=<>(),%])/};
+ while(i<src.length){
+  const s=src.slice(i);let m;
+  if(m=R.ws.exec(s)){i+=m[0].length;continue}
+  if(m=R.str.exec(s)){t.push({k:'str',v:m[1].replace(/""/g,'"')});i+=m[0].length;continue}
+  if(m=R.ref.exec(s)){const a=s.slice(m[0].length);if(!/^\s*\(/.test(a)&&!/^[A-Za-z0-9_.]/.test(a)){t.push({k:m[0].includes(':')?'range':'ref',v:m[0].toUpperCase()});i+=m[0].length;continue}}
+  if(m=R.num.exec(s)){t.push({k:'num',v:parseFloat(m[0])});i+=m[0].length;continue}
+  if(m=R.name.exec(s)){const nm=m[0].toUpperCase();i+=m[0].length;
+   if(/^\s*\(/.test(src.slice(i)))t.push({k:'fn',v:nm});else if(nm==='TRUE'||nm==='FALSE')t.push({k:'bool',v:nm==='TRUE'});else t.push({k:'name',v:nm});continue}
+  if(m=R.op.exec(s)){t.push({k:'op',v:m[0]});i+=m[0].length;continue}
+  E('#ERROR!')
+ }
+ return t
+}
+const BIN={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,'&':2,'+':3,'-':3,'*':4,'/':4,'^':5};
+function parse(src){
+ const t=tokenize(src);let p=0;
+ const peek=()=>t[p],next=()=>t[p++];
+ const expect=v=>{const x=next();if(!x||x.v!==v)E('#ERROR!')};
+ function prefix(){
+  const x=next();if(!x)E('#ERROR!');
+  if(x.k==='num'||x.k==='str'||x.k==='bool')return{t:'v',v:x.v};
+  if(x.k==='ref'||x.k==='range'||x.k==='name')return{t:x.k,v:x.v};
+  if(x.k==='fn'){expect('(');const a=[];
+   if(peek()&&peek().v===')'){next();return{t:'fn',n:x.v,a}}
+   for(;;){if(peek()&&(peek().v===','||peek().v===')'))a.push({t:'v',v:null});else a.push(expr(0));
+    const y=next();if(!y)E('#ERROR!');if(y.v===')')break;if(y.v!==',')E('#ERROR!')}
+   return{t:'fn',n:x.v,a}}
+  if(x.v==='('){const e=expr(0);expect(')');return e}
+  if(x.v==='-'||x.v==='+'){const e=expr(6);return x.v==='-'?{t:'neg',e}:e}
+  E('#ERROR!')
+ }
+ function expr(min){
+  let l=prefix();
+  for(;;){const x=peek();if(!x||x.k!=='op')break;
+   if(x.v==='%'){next();l={t:'pct',e:l};continue}
+   const pr=BIN[x.v];if(!pr||pr<=min)break;
+   next();l={t:'bin',o:x.v,l,r:expr(pr)}}
+  return l
+ }
+ const e=expr(0);if(p<t.length)E('#ERROR!');return e
+}
+class Book{
+ constructor(cells){this.cells=cells;this.cache={};this.stack=new Set}
+ val(ref){
+  if(ref in this.cache)return this.cache[ref];
+  const raw=this.cells[ref];let v;
+  if(typeof raw==='string'&&raw[0]==='='){
+   if(this.stack.has(ref))return new XErr('#CIRC!');
+   this.stack.add(ref);
+   try{v=scalar(ev(parse(raw.slice(1)),this));if(v===undefined)v=null}catch(e){v=e instanceof XErr?e:new XErr('#ERROR!')}
+   this.stack.delete(ref)
+  }else v=(raw===undefined||raw==='')?null:raw;
+  this.cache[ref]=v;return v
+ }
+}
+const scalar=v=>v instanceof Rng?v.rows[0][0]:v;
+function num(v){v=scalar(v);if(v==null)return 0;if(typeof v==='boolean')return +v;if(typeof v==='number')return v;
+ const s=String(v).trim();if(s===''||isNaN(Number(s)))E('#VALUE!');return Number(s)}
+const fmtNum=n=>Number.isInteger(n)?String(n):String(+n.toPrecision(12));
+function str(v){v=scalar(v);if(v==null)return'';if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='number')return fmtNum(v);return String(v)}
+function truthy(v){v=scalar(v);if(typeof v==='boolean')return v;if(typeof v==='number')return v!==0;if(v==null)return false;
+ const s=String(v).toUpperCase();if(s==='TRUE')return true;if(s==='FALSE')return false;E('#VALUE!')}
+const rank=v=>typeof v==='number'?0:typeof v==='string'?1:2;
+function cmp(a,b){
+ if(a==null)a=typeof b==='string'?'':typeof b==='boolean'?false:0;
+ if(b==null)b=typeof a==='string'?'':typeof a==='boolean'?false:0;
+ const ra=rank(a),rb=rank(b);if(ra!==rb)return ra<rb?-1:1;
+ if(ra===1){a=a.toLowerCase();b=b.toLowerCase()}
+ return a<b?-1:a>b?1:0
+}
+function bin(o,a,b){
+ switch(o){
+  case'+':return num(a)+num(b);case'-':return num(a)-num(b);case'*':return num(a)*num(b);
+  case'/':{const d=num(b);if(d===0)E('#DIV/0!');return num(a)/d}
+  case'^':return num(a)**num(b);case'&':return str(a)+str(b);
+  case'=':return cmp(a,b)===0;case'<>':return cmp(a,b)!==0;case'<':return cmp(a,b)<0;
+  case'>':return cmp(a,b)>0;case'<=':return cmp(a,b)<=0;case'>=':return cmp(a,b)>=0}
+}
+function rng(s,b){
+ const[a,z]=s.replace(/\$/g,'').split(':').map(parseRef);
+ const r0=Math.min(a.r,z.r),r1=Math.max(a.r,z.r),c0=Math.min(a.c,z.c),c1=Math.max(a.c,z.c),rows=[];
+ for(let r=r0;r<=r1;r++){const row=[];for(let c=c0;c<=c1;c++){const v=b.val(refOf(c,r));if(v instanceof XErr)throw v;row.push(v)}rows.push(row)}
+ return new Rng(rows)
+}
+function ev(n,b){
+ switch(n.t){
+  case'v':return n.v;
+  case'ref':{const v=b.val(n.v.replace(/\$/g,''));if(v instanceof XErr)throw v;return v}
+  case'range':return rng(n.v,b);
+  case'name':E('#NAME?');
+  case'neg':return -num(ev(n.e,b));
+  case'pct':return num(ev(n.e,b))/100;
+  case'bin':return bin(n.o,scalar(ev(n.l,b)),scalar(ev(n.r,b)));
+  case'fn':{const f=FN[n.n];if(!f)E('#NAME?');if(f.lazy)return f(n.a,b);return f(...n.a.map(a=>ev(a,b)))}
+ }
+}
+const flat=a=>a.flatMap(x=>x instanceof Rng?x.flat():[x]);
+const vec=r=>r instanceof Rng?r.flat():[r];
+function nums(a){const o=[];for(const x of a){if(x instanceof Rng){for(const v of x.flat())if(typeof v==='number')o.push(v)}else if(x!==undefined)o.push(num(x))}return o}
+const wild=p=>new RegExp('^'+p.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'[\\s\\S]*').replace(/\?/g,'[\\s\\S]')+'$','i');
+function crit(c){
+ c=scalar(c);
+ if(typeof c==='number'||typeof c==='boolean')return v=>v===c;
+ const m=/^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(str(c)),op=m[1]||'=',rhs=m[2];
+ const n=rhs.trim()!==''&&!isNaN(Number(rhs))?Number(rhs):null;
+ if(rhs===''){if(op==='=')return v=>v==null||v==='';if(op==='<>')return v=>!(v==null||v==='')}
+ if(op==='='||op==='<>'){
+  let f;if(n!==null)f=v=>typeof v==='number'&&v===n;else{const r=wild(rhs);f=v=>typeof v==='string'&&r.test(v)}
+  return op==='='?f:v=>!f(v)}
+ return v=>{
+  if(n!==null){if(typeof v!=='number')return false;return op==='<'?v<n:op==='>'?v>n:op==='<='?v<=n:v>=n}
+  if(typeof v!=='string')return false;const k=cmp(v,rhs);return op==='<'?k<0:op==='>'?k>0:op==='<='?k<=0:k>=0}
+}
+function findExact(v,arr,wc){
+ if(typeof v==='string'){if(wc){const r=wild(v);return arr.findIndex(x=>typeof x==='string'&&r.test(x))}return arr.findIndex(x=>typeof x==='string'&&x.toLowerCase()===v.toLowerCase())}
+ return arr.findIndex(x=>x!=null&&typeof x===typeof v&&cmp(x,v)===0)
+}
+function findApprox(v,arr){let idx=-1;for(let i=0;i<arr.length;i++){const x=arr[i];if(x==null||rank(x)!==rank(v))continue;if(cmp(x,v)<=0)idx=i;else break}return idx}
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const EPOCH=Date.UTC(1899,11,30);
+const toD=n=>new Date(EPOCH+Math.floor(num(n))*864e5);
+const rnd=(x,d,mode)=>{x=num(x);d=num(d);const f=10**d,a=Math.abs(x)*f,s=x<0?-1:1;
+ const r=mode==='up'?Math.ceil(a-1e-9):mode==='down'?Math.floor(a+1e-9):Math.round(a*(1+1e-12));return s*r/f};
+function pairs(a,n){const o=[];for(let k=0;k<a.length;k+=2){const r=vec(a[k]);if(r.length!==n)E('#VALUE!');o.push([r,crit(a[k+1])])}return o}
+const lazy=f=>(f.lazy=true,f);
+const FN={
+ SUM:(...a)=>sum(nums(a)),
+ AVERAGE:(...a)=>{const n=nums(a);if(!n.length)E('#DIV/0!');return sum(n)/n.length},
+ MIN:(...a)=>{const n=nums(a);return n.length?Math.min(...n):0},
+ MAX:(...a)=>{const n=nums(a);return n.length?Math.max(...n):0},
+ COUNT:(...a)=>flat(a).filter(v=>typeof v==='number').length,
+ COUNTA:(...a)=>flat(a).filter(v=>v!=null&&v!=='').length,
+ COUNTBLANK:r=>vec(r).filter(v=>v==null||v==='').length,
+ MEDIAN:(...a)=>{const n=nums(a).sort((x,y)=>x-y);if(!n.length)E('#NUM!');const m=n.length>>1;return n.length%2?n[m]:(n[m-1]+n[m])/2},
+ LARGE:(r,k)=>{const n=nums([r]).sort((x,y)=>y-x);k=num(k);if(k<1||k>n.length)E('#NUM!');return n[Math.ceil(k)-1]},
+ SMALL:(r,k)=>{const n=nums([r]).sort((x,y)=>x-y);k=num(k);if(k<1||k>n.length)E('#NUM!');return n[Math.ceil(k)-1]},
+ 'RANK.EQ':(v,r,o)=>{v=num(v);const n=nums([r]);if(!n.includes(v))E('#N/A');return 1+n.filter(x=>o!=null&&num(o)?x<v:x>v).length},
+ ROUND:(x,d)=>rnd(x,d),ROUNDUP:(x,d)=>rnd(x,d,'up'),ROUNDDOWN:(x,d)=>rnd(x,d,'down'),
+ INT:x=>Math.floor(num(x)),ABS:x=>Math.abs(num(x)),SQRT:x=>{x=num(x);if(x<0)E('#NUM!');return Math.sqrt(x)},
+ POWER:(x,y)=>num(x)**num(y),PRODUCT:(...a)=>nums(a).reduce((s,x)=>s*x,1),
+ MOD:(a,b)=>{b=num(b);if(!b)E('#DIV/0!');a=num(a);return a-b*Math.floor(a/b)},
+ COUNTIF:(r,c)=>vec(r).filter(crit(c)).length,
+ COUNTIFS:(...a)=>{const n=vec(a[0]).length,p=pairs(a,n);let k=0;for(let i=0;i<n;i++)if(p.every(([r,f])=>f(r[i])))k++;return k},
+ SUMIF:(r,c,s)=>{const f=crit(c),rv=vec(r),sv=s===undefined?rv:vec(s);let t=0;rv.forEach((v,i)=>{if(f(v)&&typeof sv[i]==='number')t+=sv[i]});return t},
+ SUMIFS:(s,...a)=>{const sv=vec(s),p=pairs(a,sv.length);let t=0;sv.forEach((v,i)=>{if(typeof v==='number'&&p.every(([r,f])=>f(r[i])))t+=v});return t},
+ AVERAGEIF:(r,c,s)=>{const f=crit(c),rv=vec(r),sv=s===undefined?rv:vec(s),o=[];rv.forEach((v,i)=>{if(f(v)&&typeof sv[i]==='number')o.push(sv[i])});if(!o.length)E('#DIV/0!');return sum(o)/o.length},
+ IF:lazy((a,b)=>truthy(ev(a[0],b))?(a.length>1?ev(a[1],b):true):(a.length>2?ev(a[2],b):false)),
+ IFS:lazy((a,b)=>{for(let i=0;i+1<a.length;i+=2)if(truthy(ev(a[i],b)))return ev(a[i+1],b);E('#N/A')}),
+ IFERROR:lazy((a,b)=>{try{return scalar(ev(a[0],b))}catch(e){if(e instanceof XErr)return ev(a[1],b);throw e}}),
+ ISNUMBER:lazy((a,b)=>{try{return typeof scalar(ev(a[0],b))==='number'}catch(e){if(e instanceof XErr)return false;throw e}}),
+ ISERROR:lazy((a,b)=>{try{ev(a[0],b);return false}catch(e){if(e instanceof XErr)return true;throw e}}),
+ ISTEXT:v=>typeof scalar(v)==='string',ISBLANK:v=>scalar(v)==null,
+ AND:(...a)=>flat(a).filter(v=>v!=null&&typeof v!=='string').every(truthy),
+ OR:(...a)=>flat(a).filter(v=>v!=null&&typeof v!=='string').some(truthy),
+ NOT:v=>!truthy(v),
+ SWITCH:(v,...a)=>{v=scalar(v);for(let i=0;i+1<a.length;i+=2)if(cmp(v,scalar(a[i]))===0)return a[i+1];if(a.length%2)return a[a.length-1];E('#N/A')},
+ VLOOKUP:(v,t,col,ex)=>{v=scalar(v);col=num(col);if(!(t instanceof Rng))E('#VALUE!');if(col<1||col>t.w)E('#REF!');
+  const first=t.rows.map(r=>r[0]),i=(ex===undefined||truthy(ex))?findApprox(v,first):findExact(v,first,true);if(i<0)E('#N/A');return t.rows[i][col-1]},
+ HLOOKUP:(v,t,row,ex)=>{v=scalar(v);row=num(row);if(!(t instanceof Rng))E('#VALUE!');if(row<1||row>t.h)E('#REF!');
+  const i=(ex===undefined||truthy(ex))?findApprox(v,t.rows[0]):findExact(v,t.rows[0],true);if(i<0)E('#N/A');return t.rows[row-1][i]},
+ XLOOKUP:(v,la,ra,nf)=>{v=scalar(v);const i=findExact(v,vec(la),false);
+  if(i<0){if(nf!==undefined&&nf!==null)return scalar(nf);E('#N/A')}
+  if(!(ra instanceof Rng))E('#VALUE!');return ra.h>1?ra.rows[i][0]:ra.rows[0][i]},
+ INDEX:(r,row,col)=>{if(!(r instanceof Rng))return r;row=num(row);col=col==null?null:num(col);
+  if(col===null){if(r.w===1)col=1;else if(r.h===1){col=row;row=1}else col=1}
+  if(row<1||row>r.h||col<1||col>r.w)E('#REF!');return r.rows[row-1][col-1]},
+ MATCH:(v,r,type)=>{v=scalar(v);const a=vec(r);type=type===undefined?1:num(type);let i=-1;
+  if(type===0)i=findExact(v,a,true);else if(type>0)i=findApprox(v,a);else{for(let k=0;k<a.length;k++){if(a[k]!=null&&cmp(a[k],v)>=0)i=k;else break}}
+  if(i<0)E('#N/A');return i+1},
+ LEN:s=>str(s).length,
+ LEFT:(s,n)=>{s=str(s);n=n===undefined?1:num(n);if(n<0)E('#VALUE!');return s.slice(0,n)},
+ RIGHT:(s,n)=>{s=str(s);n=n===undefined?1:num(n);if(n<0)E('#VALUE!');return n===0?'':s.slice(-n)},
+ MID:(s,st,n)=>{s=str(s);st=num(st);n=num(n);if(st<1||n<0)E('#VALUE!');return s.substr(st-1,n)},
+ FIND:(f,s,st)=>{f=str(f);s=str(s);st=st===undefined?1:num(st);const i=s.indexOf(f,st-1);if(i<0)E('#VALUE!');return i+1},
+ SEARCH:(f,s,st)=>{f=str(f).toLowerCase();s=str(s).toLowerCase();st=st===undefined?1:num(st);const i=s.indexOf(f,st-1);if(i<0)E('#VALUE!');return i+1},
+ UPPER:s=>str(s).toUpperCase(),LOWER:s=>str(s).toLowerCase(),
+ PROPER:s=>str(s).toLowerCase().replace(/(^|[^a-z])([a-z])/g,(m,p,c)=>p+c.toUpperCase()),
+ TRIM:s=>str(s).trim().replace(/ +/g,' '),
+ CONCAT:(...a)=>flat(a).map(str).join(''),CONCATENATE:(...a)=>flat(a).map(str).join(''),
+ TEXTJOIN:(d,ig,...a)=>{d=str(d);let v=flat(a).map(str);if(truthy(ig))v=v.filter(x=>x!=='');return v.join(d)},
+ SUBSTITUTE:(s,o,n,k)=>{s=str(s);o=str(o);n=str(n);if(!o)return s;if(k===undefined)return s.split(o).join(n);
+  k=num(k);let i=-1;for(let j=0;j<k;j++){i=s.indexOf(o,i+1);if(i<0)return s}return s.slice(0,i)+n+s.slice(i+o.length)},
+ TEXTBEFORE:(s,d)=>{s=str(s);d=str(d);const i=s.indexOf(d);if(i<0)E('#N/A');return s.slice(0,i)},
+ TEXTAFTER:(s,d)=>{s=str(s);d=str(d);const i=s.indexOf(d);if(i<0)E('#N/A');return s.slice(i+d.length)},
+ REPT:(s,n)=>str(s).repeat(Math.max(0,Math.floor(num(n)))),VALUE:s=>num(s),
+ DATE:(y,m,d)=>(Date.UTC(num(y),num(m)-1,num(d))-EPOCH)/864e5,
+ YEAR:n=>toD(n).getUTCFullYear(),MONTH:n=>toD(n).getUTCMonth()+1,DAY:n=>toD(n).getUTCDate(),WEEKDAY:n=>toD(n).getUTCDay()+1,
+ TODAY:()=>{const d=new Date();return(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5},
+ DAYS:(e,s)=>Math.floor(num(e))-Math.floor(num(s)),
+ DATEDIF:(s,e,u)=>{const a=toD(s),b=toD(e);if(b<a)E('#NUM!');u=str(u).toUpperCase();
+  if(u==='D')return Math.round((b-a)/864e5);
+  let m=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth();if(b.getUTCDate()<a.getUTCDate())m--;
+  if(u==='M')return m;if(u==='Y')return Math.floor(m/12);E('#NUM!')}
+};
+FN.RANK=FN['RANK.EQ'];
+const isoOf=n=>{const d=toD(n);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')};
+function fmtVal(v,f){
+ if(v instanceof XErr)return v.code;if(v==null)return'';if(typeof v==='boolean')return v?'TRUE':'FALSE';
+ if(typeof v==='number'){if(f==='date')return isoOf(v);if(f==='comma')return v.toLocaleString('ko-KR',{maximumFractionDigits:2});return String(+v.toPrecision(10))}
+ return String(v)
+}
+function same(a,b){
+ if(a instanceof XErr||b instanceof XErr)return a instanceof XErr&&b instanceof XErr&&a.code===b.code;
+ if(typeof a==='number'&&typeof b==='number')return Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b));
+ if((a==null||a==='')&&(b==null||b===''))return true;
+ return a===b
+}
+const T=rows=>{const o={};rows.forEach((row,r)=>row.forEach((v,c)=>{if(v!==''&&v!=null)o[refOf(c+1,r+1)]=v}));return o};
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return(Date.UTC(y,m-1,d)-EPOCH)/864e5};
+/*END*/
+
+/* ---------- 엔진 확장 ---------- */
+const hdrIdx=(hdr,name)=>hdr.findIndex(h=>str(h).trim().toLowerCase()===str(name).trim().toLowerCase());
+const dcrit=v=>typeof v==='string'&&!/^(<=|>=|<>|<|>|=)/.test(v)?crit(v+'*'):crit(v);
+function dvals(db,field,cr){
+ if(!(db instanceof Rng)||!(cr instanceof Rng))E('#VALUE!');
+ const hdr=db.rows[0];field=scalar(field);
+ const fi=typeof field==='number'?field-1:hdrIdx(hdr,field);if(fi<0||fi>=db.w)E('#VALUE!');
+ const ch=cr.rows[0].map(h=>hdrIdx(hdr,h));
+ const conds=cr.rows.slice(1).map(row=>row.map((v,j)=>[ch[j],v]).filter(([k,v])=>k>=0&&v!=null&&v!=='').map(([k,v])=>[k,dcrit(v)]));
+ return db.rows.slice(1).filter(r=>!conds.length||conds.some(cs=>cs.every(([k,f])=>f(r[k])))).map(r=>r[fi])
+}
+const dnum=(d,f,c)=>dvals(d,f,c).filter(v=>typeof v==='number');
+function ifsVals(t,a){const tv=vec(t),p=pairs(a,tv.length);return tv.filter((v,i)=>typeof v==='number'&&p.every(([r,f])=>f(r[i])))}
+Object.assign(FN,{
+ DSUM:(d,f,c)=>sum(dnum(d,f,c)),
+ DAVERAGE:(d,f,c)=>{const n=dnum(d,f,c);if(!n.length)E('#DIV/0!');return sum(n)/n.length},
+ DCOUNT:(d,f,c)=>dnum(d,f,c).length,
+ DCOUNTA:(d,f,c)=>dvals(d,f,c).filter(v=>v!=null&&v!=='').length,
+ DMAX:(d,f,c)=>{const n=dnum(d,f,c);return n.length?Math.max(...n):0},
+ DMIN:(d,f,c)=>{const n=dnum(d,f,c);return n.length?Math.min(...n):0},
+ DGET:(d,f,c)=>{const v=dvals(d,f,c);if(!v.length)E('#VALUE!');if(v.length>1)E('#NUM!');return v[0]},
+ CHOOSE:(i,...a)=>{i=Math.floor(num(i));if(i<1||i>a.length)E('#VALUE!');return a[i-1]},
+ TRUNC:(x,d)=>{x=num(x);d=d===undefined?0:num(d);const f=10**d;return Math.trunc(x*f+(x<0?-1e-9:1e-9))/f},
+ AVERAGEIFS:(t,...a)=>{const n=ifsVals(t,a);if(!n.length)E('#DIV/0!');return sum(n)/n.length},
+ MAXIFS:(t,...a)=>{const n=ifsVals(t,a);return n.length?Math.max(...n):0},
+ MINIFS:(t,...a)=>{const n=ifsVals(t,a);return n.length?Math.min(...n):0}
+});
+/* 채우기/복사 시 상대 참조 이동 */
+function shiftF(f,dr,dc){
+ if(typeof f!=='string'||f[0]!=='=')return f;
+ const re=/^(\$?)([A-Za-z]{1,3})(\$?)(\d+)(?![\dA-Za-z_.(])/;let out='',i=0,q=false;
+ while(i<f.length){const ch=f[i];
+  if(ch==='"'){q=!q;out+=ch;i++;continue}
+  if(q){out+=ch;i++;continue}
+  if(/[A-Za-z$]/.test(ch)&&!/[A-Za-z0-9_.]/.test(f[i-1]||'')){
+   const m=re.exec(f.slice(i));
+   if(m){let c=colNum(m[2]),r=+m[4];if(!m[1])c+=dc;if(!m[3])r+=dr;out+=(c<1||r<1)?'#REF!':m[1]+colName(c)+m[3]+r;i+=m[0].length;continue}
+   const w=/^[A-Za-z_$][A-Za-z0-9_.$]*/.exec(f.slice(i))[0];out+=w;i+=w.length;continue}
+  out+=ch;i++}
+ return out
+}
+const rangeRefs=s=>{const[a,b]=s.split(':').map(parseRef),z=b||a,o=[];for(let r=Math.min(a.r,z.r);r<=Math.max(a.r,z.r);r++)for(let c=Math.min(a.c,z.c);c<=Math.max(a.c,z.c);c++)o.push(refOf(c,r));return o};
+/*END2*/
+
+/* ---------- 문제 ---------- */
+const mk=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(R,a,b)=>a+Math.floor(R()*(b-a+1));
+const pick=(R,a)=>a[Math.floor(R()*a.length)];
+const shuf=(R,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const NM=['김하늘','이도윤','박서연','최민준','정유나','한지호','윤서아','장태오','임하린','오시우','강다은','조은호','신예준','배수아'];
+const put=(d,ref,v)=>{const p=parseRef(ref);while(d.length<p.r)d.push([]);d[p.r-1][p.c-1]=v};
+const rows=(d,r0,arr)=>arr.forEach((row,i)=>row.forEach((v,j)=>put(d,refOf(j+1,r0+i),v)));
+const each=(cells,range,fn)=>rangeRefs(range).forEach(r=>{cells[r]=fn(cells[r])});
+const QS=[
+{fn:'DAVERAGE · ROUND',must:['DAVERAGE','ROUND'],target:'F6',ans:'=ROUND(DAVERAGE(A2:D10,4,F2:F3),0)',
+ text:`[표1]에서 부서가 ‘영업부’인 사원들의 실적 평균을 [F6] 셀에 계산하시오.`,
+ bul:['조건은 [F2:F3] 영역을 이용','평균은 반올림하여 정수로 표시 [표시 예: 263.4 → 263]','DAVERAGE, ROUND 함수 사용'],
+ why:'DAVERAGE(데이터베이스 범위, 필드, 조건 범위)에서 데이터베이스 범위는 머리글 행(2행)부터 잡아야 합니다. 필드는 열 번호 4 대신 머리글 셀 D2나 "실적"을 써도 됩니다. 정수로 반올림하려면 ROUND(값, 0).',
+ gen(R){const n=shuf(R,NM).slice(0,8),dep=['영업부','기획부','총무부'],ds=n.map(()=>pick(R,dep));ds[1]='영업부';ds[4]='영업부';ds[6]='기획부';
+  const d=[['[표1] 사원별 실적 현황']];rows(d,2,[['사원명','부서','직급','실적']]);rows(d,3,n.map((x,i)=>[x,ds[i],pick(R,['사원','대리','과장']),ri(R,120,480)]));
+  put(d,'F2','부서');put(d,'F3','영업부');put(d,'F5','영업부 실적 평균');return{d,hd:['A2:D2','F2','F5']}},
+ perturb(c,R){each(c,'D3:D10',v=>v+ri(R,-45,45))}},
+{fn:'IF · AND',must:['IF','AND'],target:'E3:E9',ans:'=IF(AND(C3>=60,D3>=60),"합격","")',
+ text:`[표2]에서 필기와 실기가 모두 60 이상이면 ‘합격’, 그렇지 않으면 공백을 결과[E3:E9]에 표시하시오.`,
+ bul:['IF, AND 함수 사용'],
+ why:'AND(C3>=60,D3>=60)가 두 조건을 동시에 검사합니다. 공백은 큰따옴표 두 개("")로 표시해요. ‘60 이상’이므로 > 가 아니라 >= 를 씁니다. 첫 칸에 입력한 뒤 아래로 채우세요.',
+ gen(R){const rs=[];for(let i=0;i<7;i++)rs.push([`2611-${101+i}`,pick(R,NM),ri(R,35,98),ri(R,35,98)]);
+  rs[0][2]=ri(R,62,95);rs[0][3]=ri(R,62,95);rs[1][2]=ri(R,38,59);rs[2][3]=ri(R,38,59);rs[3][2]=60;rs[3][3]=ri(R,61,90);
+  const d=[['[표2] 자격 시험 결과']];rows(d,2,[['수험번호','이름','필기','실기','결과']]);rows(d,3,shuf(R,rs));return{d,hd:['A2:E2']}},
+ perturb(c,R){each(c,'C3:D9',()=>ri(R,35,98))}},
+{fn:'VLOOKUP · $ 고정',must:['VLOOKUP'],target:'D3:D9',ans:'=C3*VLOOKUP(B3,$F$3:$G$6,2,FALSE)',fmt:'D3:D9 G3:G6',
+ text:`[표3]의 상품코드와 [단가표]를 이용하여 금액[D3:D9]을 계산하시오.`,
+ bul:['금액 = 수량 × 단가','단가는 [단가표]에서 찾아 계산','VLOOKUP 함수 사용'],
+ why:'VLOOKUP(찾을 값, 표 범위, 열 번호, FALSE)로 단가를 찾고 수량을 곱합니다. 표 범위를 $F$3:$G$6처럼 고정하지 않으면 아래로 채울 때 범위가 같이 내려가 값이 틀어집니다. 수식 입력 중 F4 키로 $를 붙일 수 있어요.',
+ gen(R){const codes=['K-101','K-102','K-103','K-104'],pr=codes.map(()=>ri(R,12,48)*500);
+  const d=[['[표3] 주문 내역','','','','[단가표]']];rows(d,2,[['주문번호','상품코드','수량','금액','상품코드','단가']]);
+  const os=[];for(let i=0;i<7;i++)os.push([`A${ri(R,10,99)}${i}`,i<4?codes[i]:pick(R,codes),ri(R,2,30)]);
+  rows(d,3,shuf(R,os));codes.forEach((c,i)=>{put(d,refOf(6,3+i),c);put(d,refOf(7,3+i),pr[i])});return{d,hd:['A2:D2','F2:G2']}},
+ perturb(c,R){each(c,'G3:G6',()=>ri(R,12,48)*500);each(c,'C3:C9',v=>v+ri(R,1,5))}},
+{fn:'SUMIF · & 연산자',must:['SUMIF'],mt:['&'],target:'F3:F5',ans:'=SUMIF($B$3:$B$10,E3,$C$3:$C$10)&"개"',
+ text:`[표4]를 이용하여 지점별 판매량 합계를 [F3:F5]에 계산하시오.`,
+ bul:['합계 뒤에 ‘개’를 붙여 표시 [표시 예: 120개]','SUMIF 함수와 & 연산자 사용'],
+ why:'SUMIF(조건 범위, 조건, 합계 범위)에서 조건은 E3처럼 지점명이 적힌 셀을 쓰면 아래로 채울 때 자동으로 바뀝니다. 대신 조건 범위와 합계 범위는 $로 고정해야 해요. 결과 뒤에 &"개"를 붙이면 문자로 이어 붙습니다.',
+ gen(R){const br=['강남','종로','잠실'],n=shuf(R,NM).slice(0,8),bs=n.map((x,i)=>i<3?br[i]:pick(R,br));
+  const d=[['[표4] 담당자별 판매 현황']];rows(d,2,[['담당자','지점','판매량','','지점','판매 합계']]);
+  rows(d,3,shuf(R,n.map((x,i)=>[x,bs[i],ri(R,10,90)])));br.forEach((b,i)=>put(d,refOf(5,3+i),b));return{d,hd:['A2:C2','E2:F2']}},
+ perturb(c,R){each(c,'C3:C10',()=>ri(R,10,90));each(c,'B3:B10',()=>pick(R,['강남','종로','잠실']))}},
+{fn:'CHOOSE · MID',must:['CHOOSE','MID'],target:'C3:C9',ans:'=CHOOSE(MID(A3,2,1),"본사","지사","연구소")',
+ text:`[표5]에서 사원코드의 두 번째 글자가 1이면 ‘본사’, 2이면 ‘지사’, 3이면 ‘연구소’를 근무지[C3:C9]에 표시하시오.`,
+ bul:['CHOOSE, MID 함수 사용'],
+ why:'MID(A3,2,1)이 두 번째 글자 한 개를 꺼냅니다. CHOOSE(번호, 값1, 값2, 값3)는 번호에 맞는 값을 돌려줘요. MID의 결과는 문자 "2"지만 CHOOSE가 숫자로 바꿔 처리합니다.',
+ gen(R){const dg=shuf(R,[1,2,3,1,2,3,pick(R,[1,2,3])]),n=shuf(R,NM).slice(0,7);
+  const d=[['[표5] 사원 명부']];rows(d,2,[['사원코드','이름','근무지']]);rows(d,3,n.map((x,i)=>[`${pick(R,['S','K','R'])}${dg[i]}-${ri(R,1000,9999)}`,x]));return{d,hd:['A2:C2']}},
+ perturb(c,R){each(c,'A3:A9',v=>v[0]+ri(R,1,3)+v.slice(2))}}
+];
+
+/* ---------- 스프레드시트 ---------- */
+function comboOf(e){
+ if(['Control','Shift','Alt','Meta','CapsLock','Dead'].includes(e.key))return null;
+ const c=e.code||'';let n;
+ if(/^Key[A-Z]$/.test(c))n=c.slice(3).toLowerCase();else if(/^Digit\d$/.test(c))n=c.slice(5);
+ else if(e.key.startsWith('Arrow'))n=e.key.slice(5).toLowerCase();else n=e.key.toLowerCase();
+ const p=[],mod=e.ctrlKey||e.metaKey;if(mod)p.push('ctrl');if(e.altKey)p.push('alt');if(e.shiftKey&&(mod||e.altKey||n.length>1))p.push('shift');
+ return[...p,n].join('+')
+}
+const parseVal=v=>{v=v==null?'':String(v);if(v==='')return undefined;if(v[0]==='=')return v;if(v.trim()!==''&&!isNaN(Number(v)))return Number(v);return v};
+function cycleRef(s){
+ const m=/^(\$?)([A-Za-z]{1,3})(\$?)(\d+)$/.exec(s),st=(m[1]?2:0)+(m[3]?1:0),nx={0:3,3:1,1:2,2:0}[st];
+ return(nx&2?'$':'')+m[2].toUpperCase()+(nx&1?'$':'')+m[4]
+}
+class Grid{
+ constructor(host,o){
+  Object.assign(this,{cols:8,rows:12,fmt:{},targets:new Set(),heads:new Set(),onChange:()=>{}},o);
+  this.cells={...o.cells};this.hist=[];this.edit=null;this.cur=null;this.pick=null;this.drag=null;
+  this.sel={c:1,r:1};this.ext={c:1,r:1};this.host=host;this.build();this.paint()
+ }
+ get rg(){return{c0:Math.min(this.sel.c,this.ext.c),c1:Math.max(this.sel.c,this.ext.c),r0:Math.min(this.sel.r,this.ext.r),r1:Math.max(this.sel.r,this.ext.r)}}
+ build(){
+  const h=['<div class="sheet"><div class="fxbar"><span class="namebox"></span><span class="fxl">fx</span><input class="fx" aria-label="수식 입력줄" spellcheck="false" autocomplete="off" autocapitalize="off"></div><div class="gwrap" tabindex="0" aria-label="스프레드시트"><table class="grid"><thead><tr><th></th>'];
+  for(let c=1;c<=this.cols;c++)h.push(`<th data-col="${c}">${colName(c)}</th>`);
+  h.push('</tr></thead><tbody>');
+  for(let r=1;r<=this.rows;r++){h.push(`<tr><th data-row="${r}">${r}</th>`);for(let c=1;c<=this.cols;c++)h.push(`<td data-c="${c}" data-r="${r}"></td>`);h.push('</tr>')}
+  h.push('</tbody></table><div class="fh" title="채우기 핸들: 끌거나 더블클릭"></div></div></div>');
+  this.host.innerHTML=h.join('');
+  const q=s=>this.host.querySelector(s);
+  this.nb=q('.namebox');this.fx=q('.fx');this.wrap=q('.gwrap');this.fh=q('.fh');this.tds={};
+  this.host.querySelectorAll('td').forEach(td=>this.tds[refOf(+td.dataset.c,+td.dataset.r)]=td);
+  this.wrap.addEventListener('mousedown',e=>this.down(e));
+  this.wrap.addEventListener('dblclick',e=>{if(e.target===this.fh){this.autoFill();return}if(e.target.closest('td')&&!this.edit)this.startEdit(this.raw(this.ref()))});
+  this.wrap.addEventListener('keydown',e=>this.key(e));
+  this.wrap.addEventListener('paste',e=>this.extPaste(e));
+  document.addEventListener('mousemove',e=>this.move2(e));
+  document.addEventListener('mouseup',()=>this.up());
+  this.fx.addEventListener('focus',()=>{if(!this.edit)this.startEdit(this.raw(this.ref()),true)});
+  this.fx.addEventListener('input',()=>{if(this.edit&&this.edit.viaFx)this.tds[this.edit.ref].textContent=this.fx.value});
+  this.fx.addEventListener('keydown',e=>this.editKey(e));
+  this.fx.addEventListener('blur',()=>{if(this.edit&&this.edit.viaFx&&!this.keep)this.commit()});
+ }
+ ref(){return refOf(this.sel.c,this.sel.r)}
+ raw(r){const v=this.cells[r];return v===undefined?'':String(v)}
+ has(c,r){const v=this.cells[refOf(c,r)];return v!==undefined&&v!==''}
+ tdAt(e){const td=e.target.closest&&e.target.closest('td');return td&&this.tds[refOf(+td.dataset.c,+td.dataset.r)]===td?td:null}
+ startEdit(init,viaFx){
+  const ref=this.ref(),td=this.tds[ref];this.edit={ref,viaFx:!!viaFx};this.pick=null;td.classList.add('editing');this.fh.style.display='none';
+  if(viaFx){this.cur=this.fx;this.fx.value=init;td.textContent=init}
+  else{td.innerHTML='<input class="cellin" spellcheck="false" autocomplete="off" autocapitalize="off">';const inp=td.firstChild;inp.value=init;this.cur=inp;
+   inp.addEventListener('keydown',e=>this.editKey(e));inp.addEventListener('input',()=>{this.fx.value=inp.value});
+   inp.addEventListener('blur',()=>setTimeout(()=>{if(this.edit&&!this.edit.viaFx&&this.cur===inp&&document.activeElement!==inp&&document.activeElement!==this.fx&&!this.drag)this.commit()},0));
+   this.fx.value=init;inp.focus();inp.setSelectionRange(init.length,init.length)}
+ }
+ editKey(e){
+  if(!this.edit||e.isComposing||e.keyCode===229)return;
+  e.stopPropagation();
+  if(e.key==='Enter'){e.preventDefault();if(e.ctrlKey||e.metaKey)this.commit(true);else{this.commit();this.next(e.shiftKey?-1:1,0)}}
+  else if(e.key==='Tab'){e.preventDefault();this.commit();this.next(0,e.shiftKey?-1:1)}
+  else if(e.key==='Escape'){e.preventDefault();this.endEdit();this.paint();this.focus()}
+  else if(e.key==='F4'){e.preventDefault();this.f4()}
+  else this.pick=null;
+ }
+ f4(){
+  const el=this.cur,v=el.value,p=el.selectionStart??v.length,left=v.slice(0,p);
+  const m=/(\$?[A-Za-z]{1,3}\$?\d+)(:\$?[A-Za-z]{1,3}\$?\d+)?$/.exec(left);if(!m)return;
+  const a=cycleRef(m[1]),b=m[2]?':'+cycleRef(m[2].slice(1)):'',rep=a+b,nl=left.slice(0,m.index)+rep;
+  el.value=nl+v.slice(p);el.setSelectionRange(nl.length,nl.length);el.dispatchEvent(new Event('input'));this.pick=null
+ }
+ endEdit(){this.tds[this.edit.ref].classList.remove('editing');this.edit=null;this.cur=null;this.pick=null}
+ commit(all){
+  if(!this.edit)return;const v=this.cur.value,ref=this.edit.ref;this.endEdit();
+  const list=[];
+  if(all){const{c0,c1,r0,r1}=this.rg;for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)list.push([refOf(c,r),shiftF(v,r-this.sel.r,c-this.sel.c)])}
+  else list.push([ref,v]);
+  this.setMany(list);this.focus()
+ }
+ setMany(list){
+  const g=[];for(const[r,v]of list){g.push({ref:r,old:this.cells[r]});const pv=parseVal(v);if(pv===undefined)delete this.cells[r];else this.cells[r]=pv}
+  if(g.length)this.hist.push(g);this.paint();this.onChange()
+ }
+ undo(){const g=this.hist.pop();if(!g)return;for(const h of [...g].reverse()){if(h.old===undefined)delete this.cells[h.ref];else this.cells[h.ref]=h.old}this.paint();this.onChange()}
+ focus(){this.keep=true;this.wrap.focus({preventScroll:true});this.keep=false}
+ canPick(){const v=this.cur.value;if(v[0]!=='=')return false;if(this.pick&&v===this.pick.pre+this.pick.txt)return true;return/[=(,+\-*\/^&<>:]\s*$/.test(v)}
+ setPick(a,b){const txt=a===b?a:a+':'+b;this.pick.txt=txt;this.cur.value=this.pick.pre+txt;this.cur.dispatchEvent(new Event('input'));this.pick.txt=txt}
+ down(e){
+  if(e.target===this.fh){e.preventDefault();this.drag={fill:true,to:null};return}
+  const td=this.tdAt(e);if(!td)return;const c=+td.dataset.c,r=+td.dataset.r,ref=refOf(c,r);
+  if(this.edit){
+   if(ref===this.edit.ref&&!this.edit.viaFx)return;
+   if(this.canPick()){e.preventDefault();const v=this.cur.value,pre=this.pick&&v===this.pick.pre+this.pick.txt?this.pick.pre:v.trimEnd();
+    this.pick={pre,start:ref,txt:''};this.setPick(ref,ref);this.drag={pick:true};this.cur.focus();return}
+   this.commit()
+  }
+  e.preventDefault();if(e.shiftKey)this.ext={c,r};else{this.sel={c,r};this.ext={c,r}}
+  this.drag={sel:true};this.paint();this.focus()
+ }
+ move2(e){
+  if(!this.drag)return;const td=document.elementFromPoint(e.clientX,e.clientY);const t=td&&td.closest&&td.closest('td');
+  if(!t||this.tds[refOf(+t.dataset.c,+t.dataset.r)]!==t)return;const c=+t.dataset.c,r=+t.dataset.r;
+  if(this.drag.sel){this.ext={c,r};this.paint()}
+  else if(this.drag.pick&&this.pick){this.setPick(this.pick.start,refOf(c,r))}
+  else if(this.drag.fill){this.drag.to={c,r};this.paint()}
+ }
+ up(){if(!this.drag)return;const d=this.drag;this.drag=null;if(d.fill&&d.to)this.fill(d.to);else if(d.fill)this.paint();if(d.pick&&this.cur)this.cur.focus()}
+ fill(to){
+  const{c0,c1,r0,r1}=this.rg,h=r1-r0+1,w=c1-c0+1,list=[];
+  if(to.r>r1&&to.r-r1>=to.c-c1){for(let r=r1+1;r<=to.r;r++)for(let c=c0;c<=c1;c++){const s=r0+((r-r0)%h);list.push([refOf(c,r),shiftF(this.raw(refOf(c,s)),r-s,0)])}this.sel={c:c0,r:r0};this.ext={c:c1,r:to.r}}
+  else if(to.c>c1){for(let c=c1+1;c<=to.c;c++)for(let r=r0;r<=r1;r++){const s=c0+((c-c0)%w);list.push([refOf(c,r),shiftF(this.raw(refOf(s,r)),0,c-s)])}this.sel={c:c0,r:r0};this.ext={c:to.c,r:r1}}
+  this.setMany(list);this.focus()
+ }
+ autoFill(){
+  const{c0,c1,r1}=this.rg;let n=c0-1;if(n<1||!this.has(n,r1+1))n=c1+1;let r=r1;
+  while(r+1<=this.rows&&n<=this.cols&&this.has(n,r+1))r++;if(r>r1)this.fill({c:c1,r})
+ }
+ fillDown(){
+  const{c0,c1,r0,r1}=this.rg,list=[];
+  if(r1>r0){for(let r=r0+1;r<=r1;r++)for(let c=c0;c<=c1;c++)list.push([refOf(c,r),shiftF(this.raw(refOf(c,r0)),r-r0,0)])}
+  else if(r0>1){for(let c=c0;c<=c1;c++)list.push([refOf(c,r0),shiftF(this.raw(refOf(c,r0-1)),1,0)])}
+  this.setMany(list)
+ }
+ copy(cut){
+  const{c0,c1,r0,r1}=this.rg,rows=[];for(let r=r0;r<=r1;r++){const row=[];for(let c=c0;c<=c1;c++)row.push(this.raw(refOf(c,r)));rows.push(row)}
+  const tsv=rows.map((row,i)=>row.map((v,j)=>{const rf=refOf(c0+j,r0+i);return fmtVal(this.book.val(rf),this.fmt[rf])}).join('\t')).join('\n');
+  this.clip={c0,c1,r0,r1,rows,cut:!!cut,tsv};
+  try{navigator.clipboard&&navigator.clipboard.writeText(tsv).catch(()=>{})}catch(e){}
+  this.paint()
+ }
+ paste(){
+  const k=this.clip;if(!k)return false;const h=k.rows.length,w=k.rows[0].length,{c0,c1,r0,r1}=this.rg,list=[];
+  if(k.cut)for(let r=k.r0;r<=k.r1;r++)for(let c=k.c0;c<=k.c1;c++)list.push([refOf(c,r),'']);
+  if(h===1&&w===1&&(c1>c0||r1>r0)){for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)list.push([refOf(c,r),k.cut?k.rows[0][0]:shiftF(k.rows[0][0],r-k.r0,c-k.c0)])}
+  else{for(let i=0;i<h;i++)for(let j=0;j<w;j++){const c=c0+j,r=r0+i;if(c>this.cols||r>this.rows)continue;
+    list.push([refOf(c,r),k.cut?k.rows[i][j]:shiftF(k.rows[i][j],r-(k.r0+i),c-(k.c0+j))])}
+   this.sel={c:c0,r:r0};this.ext=this.clamp({c:c0+w-1,r:r0+h-1})}
+  if(k.cut)this.clip=null;this.setMany(list);return true
+ }
+ extPaste(e){
+  if(this.edit)return;const t=e.clipboardData&&e.clipboardData.getData('text/plain');if(!t)return;e.preventDefault();
+  const s=t.replace(/\r/g,'').replace(/\n$/,'');if(this.clip&&s===this.clip.tsv){this.paste();return}
+  const{c0,r0}=this.rg,list=[];s.split('\n').forEach((l,i)=>l.split('\t').forEach((v,j)=>{const c=c0+j,r=r0+i;if(c<=this.cols&&r<=this.rows)list.push([refOf(c,r),v])}));this.setMany(list)
+ }
+ clamp(p){return{c:Math.min(this.cols,Math.max(1,p.c)),r:Math.min(this.rows,Math.max(1,p.r))}}
+ go(dc,dr){this.sel=this.clamp({c:this.sel.c+dc,r:this.sel.r+dr});this.ext={...this.sel};this.paint();this.reveal(this.sel)}
+ next(dr,dc){
+  const{c0,c1,r0,r1}=this.rg;
+  if(c0===c1&&r0===r1){this.go(dc,dr);return}
+  let{c,r}=this.sel;if(dr){r+=dr;if(r>r1){r=r0;c=c<c1?c+1:c0}else if(r<r0){r=r1;c=c>c0?c-1:c1}}else{c+=dc;if(c>c1){c=c0;r=r<r1?r+1:r0}else if(c<c0){c=c1;r=r>r0?r-1:r1}}
+  this.sel={c,r};this.paint()
+ }
+ jump(dc,dr){
+  let{c,r}=this.sel;const ok=(c,r)=>c>=1&&r>=1&&c<=this.cols&&r<=this.rows;
+  if(this.has(c,r)&&ok(c+dc,r+dr)&&this.has(c+dc,r+dr)){while(ok(c+dc,r+dr)&&this.has(c+dc,r+dr)){c+=dc;r+=dr}}
+  else{c+=dc;r+=dr;while(ok(c,r)&&!this.has(c,r)){c+=dc;r+=dr}if(!ok(c,r)){c-=dc;r-=dr}}
+  if(ok(c,r)){this.sel={c,r};this.ext={c,r}}this.paint();this.reveal(this.sel)
+ }
+ reveal(p){const td=this.tds[refOf(p.c,p.r)],w=this.wrap;if(!td)return;
+  if(td.offsetTop-30<w.scrollTop)w.scrollTop=td.offsetTop-30;else if(td.offsetTop+td.offsetHeight>w.scrollTop+w.clientHeight)w.scrollTop=td.offsetTop+td.offsetHeight-w.clientHeight;
+  if(td.offsetLeft-40<w.scrollLeft)w.scrollLeft=td.offsetLeft-40;else if(td.offsetLeft+td.offsetWidth>w.scrollLeft+w.clientWidth)w.scrollLeft=td.offsetLeft+td.offsetWidth-w.clientWidth}
+ key(e){
+  if(this.edit||e.isComposing)return;
+  const k=comboOf(e);if(!k)return;
+  const mv={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};let hd=true;
+  if(mv[k])this.go(...mv[k]);
+  else if(k.startsWith('shift+')&&mv[k.slice(6)]){const[dc,dr]=mv[k.slice(6)];this.ext=this.clamp({c:this.ext.c+dc,r:this.ext.r+dr});this.paint();this.reveal(this.ext)}
+  else if(k.startsWith('ctrl+')&&mv[k.slice(5)])this.jump(...mv[k.slice(5)]);
+  else if(k==='ctrl+home'){this.sel={c:1,r:1};this.ext={c:1,r:1};this.paint();this.reveal(this.sel)}
+  else if(k==='ctrl+z')this.undo();else if(k==='ctrl+d')this.fillDown();
+  else if(k==='ctrl+c')this.copy();else if(k==='ctrl+x')this.copy(true);
+  else if(k==='ctrl+v'){if(!this.paste())hd=false}
+  else if(k==='escape'){this.clip=null;this.paint()}
+  else if(k==='enter')this.next(1,0);else if(k==='shift+enter')this.next(-1,0);
+  else if(k==='tab')this.next(0,1);else if(k==='shift+tab')this.next(0,-1);
+  else if(k==='f2')this.startEdit(this.raw(this.ref()));
+  else if(k==='delete'||k==='backspace'){const{c0,c1,r0,r1}=this.rg,l=[];for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)l.push([refOf(c,r),'']);this.setMany(l)}
+  else if(e.key==='Process'){this.startEdit('');hd=false}
+  else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.length===1)this.startEdit(e.key);
+  else hd=false;
+  if(hd)e.preventDefault()
+ }
+ paint(){
+  this.book=new Book(this.cells);const cur=this.ref(),{c0,c1,r0,r1}=this.rg,fp=this.drag&&this.drag.fill&&this.drag.to;
+  for(const r in this.tds){
+   const td=this.tds[r];if(this.edit&&this.edit.ref===r)continue;
+   const v=this.book.val(r),p=parseRef(r),inR=p.c>=c0&&p.c<=c1&&p.r>=r0&&p.r<=r1;
+   let inF=false;if(fp){if(fp.r>r1&&fp.r-r1>=fp.c-c1)inF=p.c>=c0&&p.c<=c1&&p.r>r1&&p.r<=fp.r;else if(fp.c>c1)inF=p.r>=r0&&p.r<=r1&&p.c>c1&&p.c<=fp.c}
+   td.textContent=fmtVal(v,this.fmt[r]);
+   td.className=(typeof v==='number'?'n':(typeof v==='boolean'||v instanceof XErr)?'c':'')+(this.heads.has(r)?' hd':'')+(this.targets.has(r)?' tg':'')+(inR&&r!==cur?' rs':'')+(inF?' fp':'')+(this.clip&&p.c>=this.clip.c0&&p.c<=this.clip.c1&&p.r>=this.clip.r0&&p.r<=this.clip.r1?' cp':'')+(r===cur?' s':'');
+  }
+  this.host.querySelectorAll('th.hl').forEach(t=>t.classList.remove('hl'));
+  const ch=this.host.querySelector(`th[data-col="${this.sel.c}"]`),rh=this.host.querySelector(`th[data-row="${this.sel.r}"]`);ch&&ch.classList.add('hl');rh&&rh.classList.add('hl');
+  this.nb.textContent=(c0!==c1||r0!==r1)&&this.drag&&this.drag.sel?`${r1-r0+1}R x ${c1-c0+1}C`:cur;
+  if(!this.edit)this.fx.value=this.raw(cur);
+  const corner=this.tds[refOf(c1,r1)];
+  if(corner&&!this.edit&&this.wrap.offsetParent){const a=corner.getBoundingClientRect(),b=this.wrap.getBoundingClientRect();
+   this.fh.style.display='block';this.fh.style.left=(a.right-b.left+this.wrap.scrollLeft-6)+'px';this.fh.style.top=(a.bottom-b.top+this.wrap.scrollTop-6)+'px'}
+  else if(!this.edit)this.fh.style.display='none'
+ }
+}
+
+/* ---------- 시험 ---------- */
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSccBBAGqocnj0aEYDiTxMn9eDjp93fz2dbZg_yfG4xYmUMGuA/viewform';
+const LIMIT=15*60;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const track=(n,p)=>{try{window.gtag&&window.gtag('event',n,p||{})}catch(e){}};
+const ex=$('#ex');let X=null;
+function intro(){
+ X=null;
+ ex.innerHTML=`<div class="intro"><div><h2>맛보기 모의 시험</h2>
+  <ul><li>계산작업 형식의 함수 문제 <b>5개</b>, 문제당 <b>8점</b> (40점 만점)</li><li>제한 시간 <b>15분</b>, 시간이 끝나면 자동 채점</li><li>시작할 때마다 표의 데이터가 새로 바뀝니다</li></ul>
+  <button class="btn big" id="start">시험 시작하기</button></div>
+  <div class="rules"><p><b>실제 시험처럼 푸는 법</b></p>
+  <p>범위의 첫 칸에 수식을 입력하고 <kbd>Enter</kbd>, 그다음 선택 영역 오른쪽 아래의 <b>채우기 핸들</b>을 끌거나 더블클릭해서 채웁니다.</p>
+  <p>또는 범위를 드래그로 선택한 뒤 수식을 입력하고 <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 한 번에 채울 수 있어요. <kbd>Ctrl</kbd>+<kbd>D</kbd>는 아래로 채우기, <kbd>Ctrl</kbd>+<kbd>C</kbd>·<kbd>V</kbd>는 복사·붙여넣기예요. 붙여넣은 수식의 참조는 엑셀처럼 위치에 맞게 바뀝니다.</p>
+  <p>수식을 입력하는 중에 셀이나 범위를 마우스로 끌면 주소가 들어가고, <kbd>F4</kbd>로 $ 고정을 바꿉니다.</p>
+  <p class="muted">채점은 범위 전체가 맞아야 8점입니다. 결과값을 직접 적어 넣은 셀은 오답 처리돼요.</p></div></div>`;
+ $('#start').onclick=start
+}
+function start(){
+ const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0,R=mk(seed);
+ X={seed,i:0,left:LIMIT,qs:QS.map(q=>{const g=q.gen(R),cells=T(g.d),fmt={};(q.fmt||'').split(' ').filter(Boolean).forEach(rg=>rangeRefs(rg).forEach(r=>fmt[r]='comma'));
+  const heads=new Set();(g.hd||[]).forEach(rg=>rangeRefs(rg).forEach(r=>heads.add(r)));heads.add('A1');return{...q,cells,fmt,heads}}),grids:[]};
+ ex.innerHTML=`<p class="mob">실기 시험은 PC에서 치르므로 PC로 연습하는 것을 권합니다.</p>
+  <div class="exbar"><span class="timer" id="tm" aria-live="off">15:00</span><span id="prog" class="muted"></span><span class="sp"></span>
+  <button class="btn ghost" id="pv">← 이전</button><button class="btn ghost" id="nx">다음 →</button><button class="btn" id="sb">채점하기</button></div>
+  <div class="paper" id="paper"></div><div id="sheets"></div><div class="tabs" id="tabs" role="tablist"></div>
+  <p class="howto">첫 칸 입력 후 채우기 핸들 끌기·더블클릭 / 범위 선택 후 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd> 아래로 채우기 / <kbd>Ctrl</kbd>+<kbd>C</kbd>·<kbd>V</kbd> 복사·붙여넣기 / <kbd>F4</kbd> $ 고정 / <kbd>Ctrl</kbd>+<kbd>Z</kbd> 되돌리기</p>`;
+ const sh=$('#sheets');
+ X.qs.forEach((q,i)=>{const h=document.createElement('div');h.hidden=i>0;sh.appendChild(h);
+  const tg=new Set(rangeRefs(q.target));
+  X.grids.push(new Grid(h,{cells:q.cells,cols:8,rows:12,fmt:q.fmt,targets:tg,heads:q.heads,onChange:tabs}))});
+ $('#pv').onclick=()=>show(X.i-1);$('#nx').onclick=()=>show(X.i+1);
+ let armed=0;$('#sb').onclick=()=>{const empty=X.grids.some((g,i)=>rangeRefs(X.qs[i].target).some(r=>g.cells[r]===undefined));
+  if(empty&&Date.now()-armed>3000){armed=Date.now();$('#sb').textContent='빈 칸이 있어요. 한 번 더 누르면 채점';setTimeout(()=>{const b=$('#sb');if(b)b.textContent='채점하기'},3000);return}submit()};
+ X.timer=setInterval(tick,1000);show(0);track('exam_start');
+ $('#exam').scrollIntoView({block:'start'})
+}
+function tick(){X.left--;const m=Math.max(0,X.left),t=$('#tm');t.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');t.classList.toggle('low',m<=180);if(m<=0)submit()}
+function tabs(){if(!X||!$('#tabs'))return;$('#tabs').innerHTML=X.qs.map((q,i)=>{const f=rangeRefs(q.target).some(r=>X.grids[i].cells[r]!==undefined);return`<button role="tab" aria-selected="${i===X.i}" class="${i===X.i?'on':''}" data-q="${i}"><i class="${f?'f':''}"></i>문제${i+1}</button>`}).join('');
+ $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.q))}
+function show(i){
+ if(i<0||i>=X.qs.length)return;const g0=X.grids[X.i];if(g0.edit)g0.commit();
+ X.i=i;const q=X.qs[i];
+ [...$('#sheets').children].forEach((h,k)=>h.hidden=k!==i);
+ $('#paper').innerHTML=`<span class="qn">${i+1}.</span>${q.text} <span class="pts">(8점)</span><ul>${q.bul.map(b=>`<li>${b}</li>`).join('')}</ul>`;
+ $('#prog').textContent=`문제 ${i+1} / ${X.qs.length}`;$('#pv').disabled=i===0;$('#nx').disabled=i===X.qs.length-1;
+ const g=X.grids[i];const t=parseRef(rangeRefs(q.target)[0]);g.sel=t;g.ext=t;g.paint();g.reveal(t);g.paint();g.focus();tabs()
+}
+function grade(i){
+ const q=X.qs[i],g=X.grids[i],refs=rangeRefs(q.target),tp=parseRef(refs[0]);
+ const raw=refs.map(r=>g.cells[r]),top=raw[0];
+ const withAns=c=>{c={...c};refs.forEach(r=>{const p=parseRef(r);c[r]=shiftF(q.ans,p.r-tp.r,p.c-tp.c)});return c};
+ const withUser=data=>{const c={...g.cells};for(const r in q.cells)c[r]=data[r];return c};
+ const res={i,ok:false,mine:typeof top==='string'?top:(top===undefined?'':String(top)),why:''};
+ const miss=refs.find(r=>g.cells[r]===undefined);
+ if(miss){res.why=`[${q.target}] 범위에 비어 있는 셀이 있습니다 (${miss}).`;return res}
+ const val=refs.find(r=>typeof g.cells[r]!=='string'||g.cells[r][0]!=='=');
+ if(val){res.why=`${val} 셀에 수식이 아닌 값을 직접 입력했습니다.`;return res}
+ for(const f of q.must){const bad=refs.find(r=>!new RegExp('(^|[^A-Z.])'+f+'\\s*\\(').test(g.cells[r].toUpperCase()));if(bad){res.why=`지정 함수 ${f}를 사용하지 않았습니다 (${bad}).`;return res}}
+ for(const m of q.mt||[]){if(refs.some(r=>!g.cells[r].includes(m))){res.why=`지시된 ${m} 연산자를 사용하지 않았습니다.`;return res}}
+ const cmp=data=>{const ub=new Book(withUser(data)),eb=new Book(withAns(data));for(const r of refs){const a=ub.val(r),b=eb.val(r);if(!same(a,b))return{r,a:fmtVal(a,q.fmt[r]),b:fmtVal(b,q.fmt[r])}}return null};
+ const d1=cmp(q.cells);
+ if(d1){res.why=`${d1.r} 셀의 결과가 다릅니다. 내 결과: ${d1.a||'(빈 값)'} / 정답: ${d1.b||'(빈 값)'}`;return res}
+ const R=mk(X.seed+97+i);for(let k=0;k<3;k++){const hc={...q.cells};q.perturb(hc,R);const d2=cmp(hc);
+  if(d2){res.why='지금 데이터에서는 맞지만, 표의 숫자가 바뀌면 결과가 달라집니다. 값을 수식에 직접 넣었거나 $ 고정이 빠졌을 수 있어요.';return res}}
+ res.ok=true;return res
+}
+function submit(){
+ if(!X||X.done)return;X.done=true;clearInterval(X.timer);
+ X.grids.forEach(g=>{if(g.edit)g.commit()});
+ const used=LIMIT-Math.max(0,X.left),rs=X.qs.map((q,i)=>grade(i)),sc=rs.filter(r=>r.ok).length*8;
+ const weak=[...new Set(rs.filter(r=>!r.ok).map(r=>X.qs[r.i].fn))];
+ track('exam_submit',{score:sc});
+ const verdict=sc>=40?'계산작업 만점입니다. 남은 60점 파트에 시간을 더 쓸 수 있어요.':sc>=24?'함수 파트는 합격선 근처입니다. 틀린 유형만 반복하면 금방 올라갑니다.':'계산작업 40점은 합격의 핵심 파트입니다. 유형별 연습이 가장 효과적인 구간이에요.';
+ ex.innerHTML=`<div class="res"><div class="score"><span class="big">${sc}</span><span class="of">/ 40점</span><span class="muted">풀이 시간 ${Math.floor(used/60)}분 ${used%60}초</span><span class="verdict">${verdict}${weak.length?` 보완할 유형: <b>${weak.map(esc).join(', ')}</b>`:''}</span></div>
+  ${rs.map(r=>{const q=X.qs[r.i];return`<div class="qr"><div class="tag ${r.ok?'ok':'no'}">문제${r.i+1} ${r.ok?'8점':'0점'}<small>${q.fn}</small></div><div>
+   ${r.ok?'':`<p>${esc(r.why)}</p>`}<p>내 수식: <code>${esc(r.mine||'(없음)')}</code></p><p>정답 예시: <code>${esc(q.ans)}</code></p><p class="why">${q.why}</p></div></div>`}).join('')}
+  <div class="cta"><div><h3>이런 문제를 끝없이, 틀린 유형만 골라서</h3><p>정식 버전은 계산작업 유형별 무한 문제, 오답 노트, 실전 모의, 함수별 약점 분석을 제공합니다.</p>
+   <ul><li>출시 예정 가격: 30일 9,900원 / 60일 14,900원</li><li>사전 신청자에게 출시 안내와 얼리버드 혜택</li></ul></div>
+   <div class="acts"><a class="btn big" id="signup" href="${FORM_URL||'#'}" ${FORM_URL?'target="_blank" rel="noopener"':''}>정식 버전 사전 신청</a><small>이메일 하나면 됩니다 · 1분</small>
+   <p class="note" id="note">사전 신청 폼이 아직 연결되지 않았습니다. 운영자가 폼 주소를 넣으면 이 버튼이 신청 폼으로 연결됩니다.</p>
+   <button class="btn ghost" id="again" style="background:transparent;color:#fff;border-color:#fff">새 데이터로 다시 풀기</button></div></div></div>`;
+ $('#signup').onclick=e=>{track('signup_click',{score:sc});if(!FORM_URL){e.preventDefault();$('#note').style.display='block'}};
+ $('#again').onclick=()=>{start()};
+ $('#exam').scrollIntoView({block:'start'})
+}
+$('#ctaTop').onclick=e=>{e.preventDefault();$('#exam').scrollIntoView({block:'start'});if(!X)$('#start').focus()};
+addEventListener('resize',()=>{if(X&&!X.done)X.grids[X.i].paint()});
+intro();
+}
+</script>
+</body>
+</html>
