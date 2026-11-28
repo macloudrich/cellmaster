@@ -212,7 +212,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .fx-when b{background:var(--slate);color:#fff}
 .ftip{font-size:14.5px;line-height:1.6;margin:12px 0 0;color:var(--muted)}
 .ftip b{background:var(--red);color:#fff}
-.ms{overflow-x:auto;max-width:100%;align-self:flex-start;padding:1px}
+.ms{overflow-x:auto;max-width:100%;padding:1px;-webkit-overflow-scrolling:touch}
+.msw{position:relative;align-self:flex-start;max-width:100%}
+.msw.more::after{content:"";position:absolute;top:1px;right:0;bottom:1px;width:36px;pointer-events:none;background:linear-gradient(to right,transparent,var(--cell))}
+.mshint{margin:0 0 6px;font-size:13px;color:var(--slate);font-weight:600}
 .ms table{border:1px solid var(--line)}
 .ms table{border-collapse:collapse;font:13.5px Inter,"Noto Sans KR",sans-serif}
 .ms th,.ms td{border:1px solid var(--line);padding:5px 9px;white-space:nowrap;height:28px}
@@ -747,14 +750,14 @@ function sheetPic(x){
  let mr=x.rows.length,mc=Math.max(...x.rows.map(r=>r.length));const at=parseRef(x.at);mr=Math.max(mr,at.r);mc=Math.max(mc,at.c);
  const hl=(x.hl||[]).map((t,i)=>({t,i,set:cellsOfRange(t)}));
  const show=ref=>{const v=bk.val(ref),f=(x.fmt||{})[ref];return fmtVal(v,f||(typeof v==='number'&&Math.abs(v)>=1000?'comma':''))};
- let h='<div class="ms" role="img" aria-label="예제 표"><table><thead><tr><th></th>';
+ let h='<p class="mshint" hidden>표가 잘려 보이면 옆으로 밀어 보세요 ⇄</p><div class="msw"><div class="ms" role="img" aria-label="예제 표"><table><thead><tr><th></th>';
  for(let c=1;c<=mc;c++)h+=`<th>${refOf(c,1).replace(/\d+/,'')}</th>`;
  h+='</tr></thead><tbody>';
  for(let r=1;r<=mr;r++){h+=`<tr><th>${r}</th>`;
   for(let c=1;c<=mc;c++){const ref=refOf(c,r),k=hl.find(o=>o.set.has(ref)),v=show(ref),num=typeof bk.val(ref)==='number';
    h+=`<td class="${k?'h'+k.i:''}${ref===x.at?' out':''}${num?' n':''}${r===1?' hd':''}">${esc(v)}</td>`}
   h+='</tr>'}
- h+='</tbody></table></div>';
+ h+='</tbody></table></div></div>';
  let f=esc(x.f);const toks=[...hl].sort((a,b)=>b.t.length-a.t.length);const marks=[];
  toks.forEach(o=>{f=f.split(esc(o.t)).join('\u0000'+marks.length+'\u0001');marks.push(`<span class="h${o.i}">${esc(o.t)}</span>`)});
  f=f.replace(/\u0000(\d+)\u0001/g,(m,i)=>marks[i]);
@@ -1202,6 +1205,8 @@ function renderCards(){
  draw()
 }
 function fitCard(){const fc=$('.fc');if(!fc)return;const b=fc.querySelector('.back'),f=fc.querySelector('.front');fc.style.height='auto';
+ const ms=b.querySelector('.ms');if(ms){const over=ms.scrollWidth>ms.clientWidth+2;b.querySelector('.mshint').hidden=!over;const w=b.querySelector('.msw');w.classList.toggle('more',over);
+  if(!ms.dataset.on){ms.dataset.on=1;ms.addEventListener('scroll',()=>w.classList.toggle('more',ms.scrollLeft+ms.clientWidth<ms.scrollWidth-2),{passive:true})}}
  const need=Math.max(330,b.scrollHeight+8,f.scrollHeight+8);fc.style.height=need+'px'}
 addEventListener('resize',()=>{if(document.body.dataset.view==='cards')fitCard()});
 function step(d){C.i=(C.i+d+C.list.length)%C.list.length;draw()}
